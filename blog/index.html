@@ -1,32 +1,75 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="mohui666 的博客：排查笔记与开发日志。">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f1e">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eceff8">
-    <link rel="icon" href="../images/cover.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../css/subpage.css" type="text/css">
-    <link rel="stylesheet" href="../css/blog.css" type="text/css">
-    <script src="../js/effects.js" type="text/javascript" defer></script>
-    <script src="js/list.js" type="text/javascript" defer></script>
-    <title>Blog · mohui666</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="默绘的博客。《活侠传》Modkit 开发日志、数学证明与排查笔记。">
+  <meta name="theme-color" content="#c4e0f7">
+  <title>默绘的博客 · Mohui</title>
+  <link rel="icon" href="../profile/assets/boat.svg">
+  <link rel="stylesheet" href="blog.css">
+  <script src="js/site.js"></script>
+  <script src="../profile/theme.js" defer></script>
+  <script src="js/list.js?v=20261213" defer></script>
 </head>
-<body>
-    <main class="subpage-shell">
-        <nav class="top-nav" aria-label="页面导航">
-            <a class="nav-pill" href="../index.html">← 返回主页</a>
-            <a class="nav-pill" href="how-to-add.html">如何加一篇</a>
-        </nav>
-        <section class="hero-card">
-            <p class="kicker">Blog</p>
-            <h1>Blog</h1>
-            <p class="lead">排查笔记与开发日志。笔记一篇一个坑：现象、误判、真正断点、改了哪份代码；日志按开发周期收录完整提交记录。</p>
-        </section>
-        <section class="card-grid" id="blog-list" aria-label="笔记列表">
-            <p class="blog-empty">正在读取列表…</p>
-        </section>
-    </main>
+<body class="archive">
+  <div class="panorama" aria-hidden="true">
+    <svg class="flock" viewBox="0 0 355 108" fill="currentColor">
+      <path d="M22 71q11 0 16 5 7-7 14-6-9 2-13 9h-2q-6-6-15-8M109 39q12-1 20 6c5-7 16-12 25-12-13 4-18 9-24 16l-3-1q-5-6-18-9M186 61q11-1 18 5c4-4 12-7 19-6q-12 3-18 10h-2q-6-7-17-9M297 22q10-1 19 4 5-4 18-4-13 2-18 8h-2q-7-7-17-8M75 86q6 0 10 3l11-5-10 8h-2l-9-6Z"/>
+    </svg>
+    <div class="sail"><img src="../profile/assets/sail.svg" alt=""></div>
+  </div>
+  <header class="bar">
+    <a class="brand" href="../profile/"><img src="../profile/assets/boat.svg" width="42" height="32" alt="">默绘的主页</a>
+    <div class="actions">
+      <a class="github" href="https://github.com/mohui666" target="_blank" rel="noopener noreferrer" aria-label="GitHub · mohui666">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.15c-3.21.69-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.06 0 0 .97-.31 3.17 1.18a11.13 11.13 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.6.24 2.77.12 3.06a4.47 4.47 0 0 1 1.18 3.1c0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .75Z"/></svg>
+      </a>
+    </div>
+  </header>
+  <main class="index">
+    <h1 aria-label="默绘的博客">
+      <svg class="wordmark" viewBox="0 0 253 148" fill="currentColor" aria-hidden="true">
+        <g transform="translate(3 7) rotate(-6 120 70)">
+          <path d="M14 42C3 28 42 8 75 6 104 4 116 18 98 35 91 42 79 48 66 51 90 51 99 65 84 81 69 97 23 104 18 92 16 87 20 84 24 86 34 98 77 81 78 65 79 57 64 54 49 56 43 56 44 50 50 49 78 42 97 25 94 17 92 5 52 14 30 31 21 38 21 39 28 40 29 44 17 46 14 42Z"/>
+          <path d="M57 19C50 28 32 56 22 79 20 84 22 88 27 87 32 86 35 77 41 67 48 53 63 34 66 24 68 19 61 15 57 19Z"/>
+          <path fill-rule="evenodd" d="M84 83C103 62 122 11 144 11 160 11 134 51 108 66 95 98 114 80 132 62L135 64C114 93 86 106 94 77L86 86ZM113 57Q137 35 141 20 129 26 113 57Z"/>
+          <path fill-rule="evenodd" d="M155 48C164 43 172 49 169 62 165 77 148 95 136 91 121 86 134 57 155 48ZM154 56C142 64 135 83 141 84 148 86 163 64 161 57 160 54 157 54 154 56Z"/>
+          <path d="M160 55Q155 64 169 65 179 65 193 53L195 49Q179 59 172 60 165 61 166 55Z"/>
+          <path fill-rule="evenodd" d="M204 54C197 41 174 61 168 80 162 99 180 94 197 74L189 92C165 101 139 121 154 130 167 138 189 111 197 94 219 83 236 67 245 53Q225 74 201 85L216 54C219 46 210 44 204 54ZM200 59C194 70 184 81 178 83 177 77 194 53 200 59ZM184 101C177 114 161 129 158 125 155 121 167 110 184 101Z"/>
+        </g>
+        <path fill="var(--warm)" d="M4 126Q59 109 165 113 125 114 117 116 53 118 14 129Z"/>
+      </svg>
+    </h1>
+    <div class="tools">
+      <div class="tabs glass" role="group" aria-label="按主题筛选">
+        <span class="lens"></span>
+        <button data-type="all" aria-pressed="true">全部</button>
+        <button data-type="modkit" aria-pressed="false">活侠传 Modkit</button>
+        <button data-type="math" aria-pressed="false">数学</button>
+        <button data-type="other" aria-pressed="false">其他</button>
+      </div>
+      <label class="search glass">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="query" placeholder="搜索文章、题号或版本" aria-label="搜索标题、摘要、题号、版本、日期或标签" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </div>
+    <div class="section-line">
+      <p id="results" role="status" aria-live="polite">最近文章</p>
+      <nav class="shortcuts" aria-label="专题索引">
+        <a href="posts/lom-modkit-versions.html#versions" data-index="versions">版本记录</a>
+        <a href="posts/math-index.html#catalogue" data-index="catalogue">证明目录</a>
+      </nav>
+    </div>
+    <div id="blog-list">
+      <noscript>请开启 JavaScript 来搜索文章。也可以直接阅读<a href="posts/lom-modkit-duel.html">《活侠传》决斗分支</a>或<a href="posts/math-snake.html">蛇与猎人</a>。</noscript>
+    </div>
+  </main>
+  <footer class="foot">
+    <a href="../">原主页</a>
+    <a href="how-to-add.html">如何加一篇</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
 </body>
 </html>

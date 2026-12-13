@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="paper" d="M26 14Q80 11 149 15L146 98 27 100Z" fill="#8ab8d5" opacity=".15"/>
+    <path id="ruled" d="M43 28H130M43 41H130M43 54H130M43 67H130M43 80H130" opacity=".27" stroke="currentColor"/>
+  </defs>
+  <g id="branch" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-6 90 58)">
+    <path d="M56 33Q97 45 151 28L147 94Q97 85 59 94Z" fill="#98c2d6" opacity=".12" stroke="none"/>
+    <path d="M19 55Q32 56 46 54M72 54Q86 54 87 37T105 21L128 21M71 56Q86 56 87 75T105 91L128 92"/>
+    <path d="M58 40 74 55 58 71 42 55Z" fill="#88bbd5" fill-opacity=".19"/>
+    <path d="M121 16 129 21 122 26M121 86 129 92 122 97M144 14Q133 15 136 24T151 26Q158 15 144 14ZM139 87 151 98M152 86 140 98"/>
+    <path d="M21 48C12 44 9 58 18 61S30 50 21 48Z" fill="currentColor"/>
+    <g stroke="#ea7044">
+      <path d="M74 55Q109 51 132 56M124 49 133 56 125 62" stroke-width="3"/>
+      <path d="M137 45Q154 42 162 47L160 68 136 67Z" fill="#e98456" fill-opacity=".22"/>
+      <path d="M143 54H155M143 59H154M163 43 168 37M167 48 176 47"/>
+    </g>
+    <path d="M35 73Q49 89 74 90M59 22Q68 20 75 24" stroke-dasharray="2 5" stroke-width="1.4"/>
+  </g>
+  <g id="snake" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(20 8) rotate(7 65 50)">
+    <path d="M0 0H110L106 107 0 104Z" fill="#8db2cb" opacity=".16"/>
+    <g stroke="currentColor">
+      <path d="M12 11h.1M12 25h.1M12 39h.1M12 53h.1M12 67h.1M12 81h.1M12 95h.1M26 11h.1M26 25h.1M26 39h.1M26 53h.1M26 67h.1M26 81h.1M26 95h.1M40 11h.1M40 25h.1M40 39h.1M40 53h.1M40 67h.1M40 81h.1M40 95h.1M54 11h.1M54 25h.1M54 39h.1M54 53h.1M54 67h.1M54 81h.1M54 95h.1M68 11h.1M68 25h.1M68 39h.1M68 53h.1M68 67h.1M68 81h.1M68 95h.1M82 11h.1M82 25h.1M82 39h.1M82 53h.1M82 67h.1M82 81h.1M82 95h.1M96 11h.1M96 25h.1M96 39h.1M96 53h.1M96 67h.1M96 81h.1M96 95h.1" stroke-width="3.3" opacity=".7"/>
+      <path d="M12 11H68V25H40V53H54V39H82V67H68V81H26V67H12V95H96V53" stroke-width="3"/>
+      <path d="M114 64Q132 58 135 36M128 43 135 34 139 45" stroke-width="1.6"/>
+    </g>
+    <path d="M12 11H26M96 53V25H82V11" stroke="#ec7146" stroke-width="4"/>
+    <circle cx="82" cy="11" r="5" fill="#ec7146"/>
+    <text x="113" y="28" fill="currentColor" font-family="Georgia,serif" font-size="18" font-style="italic" transform="rotate(-15 116 25)">7×7</text>
+  </g>
+  <g id="pages" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" transform="rotate(-6 90 58)">
+    <path d="M31 22H106V97H31Z" fill="#84b5d7" fill-opacity=".19"/>
+    <path d="M43 38H86M42 52H74M42 66H80M42 81H63" opacity=".58"/>
+    <path d="M80 13H148V87H80Z" fill="var(--sheet,#e3edf5)" transform="rotate(16 114 50)"/>
+    <g transform="rotate(16 114 50)">
+      <path d="M91 25H131M91 37H136M91 74H126"/>
+      <path d="M88 46H138V65H88Z" fill="#ed7c47" fill-opacity=".14" stroke="#e97047"/>
+      <path d="M92 55H124M129 52V58M126 55H132" stroke="#e97047"/>
+    </g>
+    <path d="M15 69Q6 35 26 19M14 20 27 17 24 28" stroke-width="1.6"/>
+  </g>
+  <g id="five" font-family="Georgia,serif" font-weight="400" fill="currentColor" font-style="italic" transform="rotate(-8 90 58)">
+    <use href="#paper"/>
+    <use href="#ruled"/>
+    <text x="30" y="76" font-size="66">3</text><text x="65" y="48" font-size="31">k</text>
+    <text x="81" y="72" font-size="27">…</text><text x="114" y="77" font-size="61" fill="#ef7244">5</text>
+    <path d="M134 24C98 24 89 90 125 88S169 27 137 26M59 84Q75 81 96 83" stroke="#ed7648" stroke-width="2" fill="none"/>
+  </g>
+  <g id="book" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" fill="none" transform="rotate(7 90 58)">
+    <path d="M16 30Q59 13 90 37Q113 12 164 21L159 92Q125 84 90 101Q59 90 21 102Z" fill="#a8c1da" fill-opacity=".24"/>
+    <path d="M22 22Q59 9 90 30Q113 8 159 15L154 85Q119 79 90 96Q59 80 26 94Z" fill="var(--sheet,#e3edf5)"/>
+    <path d="M90 30V96M33 36Q54 28 78 42M34 48Q58 41 78 54M35 60Q57 53 75 65M36 72Q55 65 69 75M101 40Q118 26 145 31M102 51Q117 39 143 42M101 62Q124 48 143 54"/>
+    <path d="M115 17V79L123 68 130 76V14Z" stroke="#dc7145" fill="#f4865a"/>
+  </g>
+  <g id="folio" transform="translate(6 -1) rotate(-12 90 58)"><use href="#book"/></g>
+  <g id="square" transform="rotate(-9 90 58)">
+    <use href="#paper"/><use href="#ruled"/>
+    <text x="37" y="74" font-size="48" font-family="Georgia,serif" font-style="italic" fill="currentColor">…16</text>
+    <path d="M83 85Q101 81 144 82M84 88 136 85" fill="none" stroke="#ed7546" stroke-width="2.5"/>
+  </g>
+  <g id="cable" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="rotate(-14 90 58)">
+    <path d="M11 27Q10 57 46 54H51M50 43H75V68H50ZM75 50H84M75 62H84M164 93Q164 53 140 54H136M136 44H110V68H136Z"/>
+    <path d="M90 55 103 35 101 52H108L91 76 96 56Z" fill="#f5814b" stroke="#e97240"/>
+  </g>
+  <g id="door" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="rotate(5 90 58)">
+    <path d="M27 94H156M55 94V16H119V94M56 16 95 27 95 105 55 94Z" fill="#8db7db" fill-opacity=".22"/>
+    <path d="M143 58H109M120 48 108 58 120 68" stroke="#e97849" stroke-width="3"/>
+    <circle cx="87" cy="62" r="2" fill="currentColor"/>
+  </g>
+</svg>

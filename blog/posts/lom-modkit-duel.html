@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="约好只切磋三招，两个人都还站着，剧情却接上了「承让」。给决斗补一条僵持分支，顺便说说最后一回合怎么算。">
+  <meta name="theme-color" content="#c4e0f7">
+  <title>三回合后，谁也没赢 · 默绘的博客</title>
+  <link rel="icon" href="../../profile/assets/boat.svg">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../js/site.js"></script>
+  <script src="../../profile/theme.js" defer></script>
+  <script src="../js/reader.js" defer></script>
+  <script src="../js/examples.js" defer></script>
+</head>
+<body class="reading">
+  <header class="bar">
+    <a class="back" href="../"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>博客</a>
+    <div class="actions"><a href="../../profile/">主页</a></div>
+  </header>
+  <main class="reader">
+    <article class="post-body">
+      <p class="kicker">活侠传 · Modkit</p>
+      <h1>三回合后，谁也没赢</h1>
+      <p class="blog-meta"><time datetime="2026-12-13">2026-12-13</time><span>v1.6.27</span></p>
+      <p>写一场比武。师兄说，三招为限，点到为止。第三回合结束，双方都还站着，下一句却是主角的「承让」。</p>
+      <p>问题出在一个沿用了很久的默认值。以前，决斗打满设定回合仍未分出胜负，剧情就往胜利那边走。写「撑住三回合就算过关」时挺合适。写「两人各退一步」时，这句台词就露馅了。</p>
+      <h2 id="routes">把三句台词分开写</h2>
+      <p>在 <a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.27">v1.6.27</a> 里，先在同一章准备好三个落点。下面这几句是示例，点一下可以换结局。</p>
+      <fieldset hidden class="demo duel">
+        <legend>第三回合结束</legend>
+        <div class="options">
+          <label><input type="radio" name="result" value="win">我方胜</label>
+          <label><input type="radio" name="result" value="draw" checked>双方仍存活</label>
+          <label><input type="radio" name="result" value="loss">我方败</label>
+        </div>
+        <label class="legacy"><input type="checkbox" id="legacy">沿用旧工程，留空「僵持后」</label>
+        <output aria-live="polite"><small>僵持后</small><strong>「好，说好三招，就三招。」</strong></output>
+      </fieldset>
+      <p>打开决斗的「回合对白与结束」，把结束回合填成 <strong>3</strong>，在「僵持后」选中刚写好的收招对白。回到流程图，应该能看到第三条线，单独连到这一步。</p>
+      <h2 id="last">最后一下算谁的</h2>
+      <p>最值得试的是第三回合恰好打出胜负。即使回合数已经到了，胜负仍然优先，败方不会突然说出那句平手的台词。只有双方都还活着，才会播完这一回合的对白，接着走僵持线。</p>
+      <p>把收招那句放在僵持的目标步骤里。要是直接写进第三回合的普通对白，就把「打到第三回合」和「第三回合打平」混在一起了。</p>
+      <h2 id="upgrade">旧剧本还按原来的约定走</h2>
+      <p>原本写的就是「撑过去算赢」，留空「僵持后」即可。需要第三条线的工程，除了更新编辑器，还要把游戏端的 Host 升到 1.6.27。退出游戏，在新版编辑器的「游戏与 MOD」重新配置环境，然后再启动游戏。</p>
+      <p>想让场边的人喊停，可以再看 <a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.18">v1.6.18 的第三人对白</a>。如果这场切磋插在原版剧情中，接下来要处理的是<a href="lom-modkit-chapter.html">怎么接回原来那一章</a>。</p>
+    </article>
+  </main>
+  <footer class="foot">
+    <a href="../">← 所有文章</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

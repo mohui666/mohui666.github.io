@@ -1,25 +1,30 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../images/cover.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../css/subpage.css" type="text/css">
-    <link rel="stylesheet" href="../css/blog.css" type="text/css">
-    <title>如何加一篇 · Blog</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="在 GitHub Pages 上添加一篇博客文章。">
+  <meta name="theme-color" content="#c4e0f7">
+  <title>加一篇笔记 · 默绘的博客</title>
+  <link rel="icon" href="../profile/assets/boat.svg">
+  <link rel="stylesheet" href="blog.css">
+  <script src="js/site.js"></script>
+  <script src="../profile/theme.js" defer></script>
+  <script src="js/reader.js" defer></script>
 </head>
-<body>
-    <main class="subpage-shell">
-        <nav class="top-nav" aria-label="页面导航">
-            <a class="nav-pill" href="index.html">← Blog</a>
-        </nav>
-        <article class="content-card post-body">
-            <p class="kicker">Howto</p>
-            <h1>加一篇<span>笔记</span></h1>
+<body class="reading">
+  <header class="bar">
+    <a class="back" href="./"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>博客</a>
+    <div class="actions"><a href="../profile/">主页</a></div>
+  </header>
+  <main class="reader">
+    <article class="content-card post-body">
+            <p class="kicker">博客 · 写作</p>
+            <h1>加一篇笔记</h1>
             <ol>
-                <li>复制 <code>blog/posts/steam-doorstop-bepinex.html</code> 改标题和正文，文件名用英文短横线。</li>
+                <li>复制 <code>blog/posts/steam-doorstop-bepinex.html</code> 改标题、描述、日期和正文，文件名用英文短横线。</li>
                 <li>附件放到 <code>blog/attachments/&lt;同一 id&gt;/</code>。</li>
-                <li>在 <code>blog/posts.json</code> 的 <code>posts</code> 数组<strong>最前面</strong>加一条：</li>
+                <li>在 <code>blog/posts.json</code> 的 <code>posts</code> 数组<strong>最前面</strong>加一条记录。</li>
             </ol>
             <pre><code>{
   "id": "new-slug",
@@ -29,8 +34,13 @@
   "summary": "一两句现象和结论。",
   "url": "posts/new-slug.html"
 }</code></pre>
+            <p>标签含 <code>lom_modkit</code> 的归到活侠传，含 <code>math</code> 的归到数学，其余显示在其他分类。开发日志再加 <code>changelog</code> 标签，用可选的 <code>label</code> 写当天的更新重点。</p>
             <p>列表页按 <code>date</code> 倒序自动排。推到 <code>main</code> 后 GitHub Pages 会重新部署。</p>
         </article>
-    </main>
+  </main>
+  <footer class="foot">
+    <a href="./">← 所有文章</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
 </body>
 </html>

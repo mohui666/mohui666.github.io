@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="从游戏里标记章节，插入一段演出，再把故事接回去。最后看一眼，发给玩家的 .lommod 里到底装了什么。">
+  <meta name="theme-color" content="#c4e0f7">
+  <title>只改原版的一句台词，要打包整章吗？ · 默绘的博客</title>
+  <link rel="icon" href="../../profile/assets/boat.svg">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../js/site.js"></script>
+  <script src="../../profile/theme.js" defer></script>
+  <script src="../js/reader.js" defer></script>
+</head>
+<body class="reading">
+  <header class="bar">
+    <a class="back" href="../"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>博客</a>
+    <div class="actions"><a href="../../profile/">主页</a></div>
+  </header>
+  <main class="reader">
+    <article class="post-body">
+      <p class="kicker">活侠传 · Modkit</p>
+      <h1>只改原版的一句台词，要打包整章吗？</h1>
+      <p class="blog-meta"><time datetime="2026-12-13">2026-12-13</time><span>原版剧情编辑</span></p>
+      <p>假设我要在两句原版对白之间添一段停顿。原先是甲问、乙答。现在想让画面闪一下，旁边的人插一句嘴，最后还是乙答。原版的其余几百步，玩家的电脑里已经有了。</p>
+      <p>从 <a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.24">v1.6.24</a> 开始，这样改过的原版整章可以只导出差量。编辑时仍能看到整章，发给玩家时只需要带上发生的变化。</p>
+      <h2 id="locate">先找到乙的那句话</h2>
+      <p>碰巧玩到这段，在游戏里按 <kbd>Ctrl</kbd> + <kbd>F6</kbd> <a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.9">标记章节</a>。只记得一句对白，也可以在编辑器里搜原版剧情。碰到不同路线里重复的台词，再对照前后的分支看一次。</p>
+      <p>导入整章后，建议先找到「乙答」，记下它在流程图里的位置。往前插了两步，列表里的行号当然会变。真正要接回去的是乙说的那一句。</p>
+      <h2 id="insert">借原版的一次闪光</h2>
+      <p><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.26">v1.6.26 的原版指令库</a>有 181 个可添加入口。在「添加步骤」里搜「屏幕闪光」，颜色和时长可以在同一步填完。再插一句旁白，就能得到下面的顺序。</p>
+      <figure class="sequence">
+        <div>甲问</div><div>闪光</div><div>旁白</div><div>乙答</div>
+        <figcaption>中间两步是这次新加的。原本直接跳到「乙答」的其他分支仍然跳到那里。</figcaption>
+      </figure>
+      <p>普通章节也能直接用原版指令。较早导入的整章如果还把几条指令捆在一起，可以先用「拆分本章的原版指令」，保留原来的分支再逐步改。</p>
+      <h2 id="preview">从插入处前一句开始试</h2>
+      <p>选中「甲问」再按 <kbd>F5</kbd>。从 <a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.9">v1.6.9</a> 起，编辑原版整章时可以从选中步骤开始试玩。先看新增的两步能不能顺接，再从另一条原本就通往「乙答」的分支走一遍，确认它没有平白多出一次闪光。</p>
+      <p>如果插进去的是<a href="lom-modkit-duel.html">一场决斗</a>，还得把每个结果分别走一遍。<a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.21">v1.6.21</a> 补上了这类章节的决斗续接，能恢复可重建的局部状态和舞台，也会保留战前已经排好的后续章节。</p>
+      <h2 id="export">打开作品包，预期看到什么</h2>
+      <p>导出时，编辑器把本机的原版章节和当前版本对照，记录新增、删除、移动和修改。这个例子中的闪光和旁白要随包带走，没改过的台词由玩家的游戏提供。要是只改一个字，也按同样的规则记下修改。</p>
+      <p>这个范围只覆盖从游戏导入并编辑的原版整章。自己画的素材、译文、自己写的普通章节仍然跟着作品走。所以一个装了许多自制配乐的工程，导出后依然可能很大。</p>
+      <p><a href="lom-modkit-versions.html#versions">按版本查阅完整更新记录 →</a></p>
+    </article>
+  </main>
+  <footer class="foot">
+    <a href="../">← 所有文章</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

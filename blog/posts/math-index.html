@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="51 份文件，36 道原题。有的结论只管一段区间，有的把一百个起点缩成了十二个。按题号就能找到原题、中英文证明和 Lean 源码。">
+  <meta name="theme-color" content="#c4e0f7">
+  <title>翻一翻我的数学证明集 · 默绘的博客</title>
+  <link rel="icon" href="../../profile/assets/boat.svg">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../js/site.js"></script>
+  <script src="../../profile/theme.js" defer></script>
+  <script src="../js/reader.js" defer></script>
+</head>
+<body class="reading">
+  <header class="bar">
+    <a class="back" href="../"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>博客</a>
+    <div class="actions"><a href="../../profile/">主页</a></div>
+  </header>
+  <main class="reader">
+    <article class="post-body">
+      <p class="kicker">数学 · 目录</p>
+      <h1>翻一翻我的数学证明集</h1>
+      <p class="blog-meta"><time datetime="2026-12-13">2026-12-13</time><span>2026 年 12 月整理</span></p>
+      <p>翻 <a href="https://github.com/mohui666/math">math 仓库</a>的时候，建议先看每项下面那一两句结论。同一个题号可以有十几份文件，一份管一段指数，一份管一种特殊的写法。把它们加在一起，原题也可能还开着。</p>
+      <p><a href="#catalogue">跳到目录，按题号查找 ↓</a></p>
+      <h2 id="start">挑一篇开始读</h2>
+      <p>喜欢拿纸笔试的，可以从<a href="math-snake.html">蛇与猎人</a>开始。画 49 个点，看看哪几条开局边能互相转过去。喜欢数论的，可以试着给<a href="math-sixteen.html">末尾是 16 的平方数</a>挑几个模数，看看为什么总有漏网之鱼。</p>
+      <p>还有一道适合拿计算器试的题。<a href="math-powers.html">3 的幂里有没有 5</a>，在一个有限范围内能逐个检查。换一个问法，只看指数里非零数字很少的情况，却能一次管到任意大的指数。这两个结果各有用处。</p>
+      <h2 id="remaining">归约还差哪一步</h2>
+      <p>拿 <a href="https://github.com/mohui666/math/blob/main/preprints/zh/A389368OrbitReduction.pdf">A389368 的前 100 个起点</a>来说。54 个起点在 20 步内就到了 1。剩下的 46 个，沿着各自的轨道走，不出 66 步都会到达 12 个代表值中的一个。</p>
+      <p>如果这 12 个代表值最后都能到 1，前 100 个起点的问题就解决了。反过来也成立。所以这里的成果是把 100 个问题压到了 12 个。那 12 条轨道接下来会去哪儿，仍然要证明。</p>
+      <h2 id="blocks">四个区块和无限多个区块</h2>
+      <p>最近整理的<a href="https://github.com/mohui666/math/blob/main/preprints/zh/BlockDifferences.pdf">四区块染色</a>也有类似的边界。把有序的整数分成四块，按题目的规则选出一组集合，问能不能用两种颜色避开所有指定的单色立方体。</p>
+      <p>前三块大小都取 2 时，无论第四块多大，答案都是否。四块大小全取 3 时，又可以构造出这样的染色。原题还问，能不能安排一串无限延伸的区块大小，让每个有限前缀都满足要求。这个问题仍然开放。</p>
+      <h2 id="catalogue">证明目录</h2>
+      <p>按<a href="https://github.com/mohui666/math/blob/c1a61a3625211e79aa729e3698769d3410294673/CONTENTS.md">这次整理时的仓库目录</a>分组，共 36 道原题、51 份文件。部分条目只将其中一个环节形式化，完整论证和计算范围见各自的文稿。</p>
+      <section data-heading="catalogue" class="directory proofs" aria-label="搜索题号、关键词或文件名">
+        <label hidden><input type="search" class="lookup" placeholder="搜索题号、关键词或文件名" aria-label="搜索题号、关键词或文件名"><output role="status"></output></label>
+        <details open>
+          <summary>一般性结果 <small>21</small></summary>
+          <ul>
+            <li id="A131617MovingDigits">
+              <small>A131617</small>
+              <strong>三的幂中数字 5 的位置</strong>
+              <p>证明密度为 1 的乘数族有固定偏移的数字 5，并构造任意长的同位含 5 连续指数段。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617MovingDigits.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617MovingDigits.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617MovingDigits.lean">Lean</a></div>
+            </li>
+            <li id="A131617SparseExponents">
+              <small>A131617</small>
+              <strong>指数至多有两个非零十进制位时的数字 5</strong>
+              <p>证明所有大于 91 的两项数位指数及任意单项加 0 至 91 偏移；构造任意给定宽度均可避开 5 的移动数块。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617SparseExponents.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617SparseExponents.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617SparseExponents.lean">Lean</a></div>
+            </li>
+            <li id="A131617ThreeDigits">
+              <small>A131617</small>
+              <strong>指数至多有五个非零十进制位时的数字 5</strong>
+              <p>指数大于 91 且至多有五个非零数字时，三的幂含有 5，各数位间距任意。两套程序核对全部 92 个归一化界限，第五层有限树有 116,259,706,692 个终端。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617ThreeDigits.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617ThreeDigits.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617ThreeDigits.lean">Lean</a></div>
+            </li>
+            <li id="A131617DeepSuffix">
+              <small>A131617</small>
+              <strong>三的幂可以有多长的无 5 后缀</strong>
+              <p>对每个正整数 v，都有小于 10^(7v+4) 的指数 k，使 3^k 的最低 10v+5 位都没有 5。 五边形正交表示给出任意 v≥1 的 40v+3 位无 5 后缀，指数至多为 10^(27v+2)。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617DeepSuffix.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617DeepSuffix.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DeepSuffix.lean">Lean</a></div>
+            </li>
+            <li id="A131617DecimalLift">
+              <small>A131617</small>
+              <strong>任意区间中有多少个指数使三的幂缺少 5</strong>
+              <p>任意连续 N 个非负指数中，三的幂缺少 5 的个数至多为常数乘 N^β，其中 β 约为 0.938841。Lean 验证十进制同余和置换。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617DecimalLift.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617DecimalLift.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DecimalLift.lean">Lean</a></div>
+            </li>
+            <li id="A131617PeriodicBlocks">
+              <small>A131617</small>
+              <strong>重复数字块与任意位置的首位</strong>
+              <p>任意重复长度与补零宽度下，块值至 99,999,999 的周期指数均成立。至多 4 段常数字的指数也成立。去掉首位后的余数至 5,000,000,000 时，证明涵盖其全部首位位置。结论取 k&gt;91。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617PeriodicBlocks.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617PeriodicBlocks.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617PeriodicBlocks.lean">Lean</a></div>
+            </li>
+            <li id="A131617SignedExponents">
+              <small>A131617</small>
+              <strong>三段重复数字指数与任意数字的拉长</strong>
+              <p>所有大于 91 且至多由三段相同数字组成的指数均成立。对任意正整数，把每个数位各重复至少 28 次所得指数也成立，后者完整形式化。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617SignedExponents.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617SignedExponents.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617SignedExponents.lean">Lean</a></div>
+            </li>
+            <li id="A131617LeadingTrailing">
+              <small>A131617</small>
+              <strong>低位避开 5 时的首位分布与例外数上界</strong>
+              <p>任意 N 个连续指数中的例外数为 O(N^0.934526)。筛选约 1.4 log₁₀ N 个低位全部避开 5 后，有效数字仍服从本福特分布。Lean 核对分块双射和数字能量，调和分析证明见文稿。 任意连续 N 个余数中，除 O(N^0.934526) 个以外都允许任意首位及位置。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617LeadingTrailing.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617LeadingTrailing.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617LeadingTrailing.lean">Lean</a></div>
+            </li>
+            <li id="A131617DigitFrequency">
+              <small>A131617</small>
+              <strong>三的幂的深层十进制数位与正态分布</strong>
+              <p>在任意长为 N 的指数区间内，约 log N log log N 个深层数位中的 5 的计数满足中心极限定理。固定多个不同数位渐近独立均匀。Lean 验证差分恒等式。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617DigitFrequency.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617DigitFrequency.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DigitFrequency.lean">Lean</a></div>
+            </li>
+            <li id="A131617NegativeOffsets">
+              <small>A131617</small>
+              <strong>三的幂在负偏移指数处的连续数字 5</strong>
+              <p>给出负偏移指数族的十进制末位精确公式，并证明指定区间内的数字全为 5。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617NegativeOffsets.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617NegativeOffsets.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617NegativeOffsets.lean">Lean</a></div>
+            </li>
+            <li id="BridgeCubeRoot">
+              <small>MO 356093</small>
+              <strong>随机子图中两点之间桥数的立方根上界反例</strong>
+              <p>构造一个 213 边替换图，证明桥数期望与顶点数立方根之比无界。两个有限计数由独立程序核验，其余推导经 Lean 检查。</p>
+              <div><a href="https://mathoverflow.net/questions/356093">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/BridgeCubeRoot.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/BridgeCubeRoot.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/BridgeCubeRoot.lean">Lean</a></div>
+            </li>
+            <li id="KourovkaOddKernels">
+              <small>Kourovka 20.51</small>
+              <strong>奇数核的三个因子界与素数值证书</strong>
+              <p>对全部 4500 个奇数 1001≤t≤9999 构造素数值。对任意 t 证明合格奇数核的三个因子界，并给出达到两个端点的见证。</p>
+              <div><a href="https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51.R2.H1.R2.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/KourovkaOddKernels.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/KourovkaOddKernels.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/KourovkaOddKernels.lean">Lean</a></div>
+            </li>
+            <li id="Mo236296InwardWalk">
+              <small>MathOverflow 236296</small>
+              <strong>自校正随机游走的向内增量</strong>
+              <p>增量向内、均值为 ±α 且方差同为 σ² 时，各时刻的绝对一阶矩不超过 (α²+σ²)/α。两种分布可不同，且可在零点有原子。 对可双向跳动的一般情形另给按奇偶分开的二阶矩界，并验证第四步的一阶矩界。</p>
+              <div><a href="https://mathoverflow.net/questions/236296">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/Mo236296InwardWalk.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/Mo236296InwardWalk.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/Mo236296InwardWalk.lean">Lean</a></div>
+            </li>
+            <li id="SeymourAttachments">
+              <small>Seymour self-minor problem</small>
+              <strong>图的自子式模型在附着图中的延拓</strong>
+              <p>证明在新增顶点各自作为单点分支时，给定自子式模型可延拓的充要条件，并证明延拓保留真性。</p>
+              <div><a href="https://www.openproblemgarden.org/op/seymours_self_minor_conjecture">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/SeymourAttachments.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/SeymourAttachments.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/SeymourAttachments.lean">Lean</a></div>
+            </li>
+            <li id="TangentialPolygonShells">
+              <small>MathOverflow 211376</small>
+              <strong>切多边形与单纯形的径向测度</strong>
+              <p>固定内切圆和边数时，正多边形在每个同心圆上的占有弧长最小。对单纯形，由已有的局部有限测度定理推出任意旋转不变 Borel 测度的结论。Lean 验证平面角间隙不等式及其临界等号。</p>
+              <div><a href="https://mathoverflow.net/questions/211376">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/TangentialPolygonShells.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/TangentialPolygonShells.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/TangentialPolygonShells.lean">Lean</a></div>
+            </li>
+            <li id="NikolovAffine">
+              <small>Nikolov Conjecture A</small>
+              <strong>交换核上的关系提升与 SixTower 的障碍</strong>
+              <p>Lean 证明了交换核上的提升判据，并核验了两组给定的仿射表。Python 枚举显示，一个 1920 阶完美群的生成对均不满足 SixTower 两条关系中的任意一条。猜想 A 仍未解决。</p>
+              <div><a href="https://lefttosolve.com/p/arxiv-2309.16252">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/NikolovAffine.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/NikolovAffine.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/NikolovAffine.lean">Lean</a></div>
+            </li>
+            <li id="A397519Knight">
+              <small>A397519</small>
+              <strong>二进制骑士序列的出现上界与零位判据</strong>
+              <p>对每个正整数 L，证明 v = 2^L − 2 在下标 2^(2v + 1) + 1 之前或当处出现。一般情形等价于对每个尺度找到一行满足边界与零位配对条件，尚未证明这样的行总是存在。</p>
+              <div><a href="https://oeis.org/A397519">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A397519Knight.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A397519Knight.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A397519Knight.lean">Lean</a></div>
+            </li>
+            <li id="NikolovRankLength">
+              <small>Nikolov Conjecture A</small>
+              <strong>满标记下的交换子词长度下界</strong>
+              <p>对每个素数 p ≥ 5，若 d 个变量上的交换子词在 PSL₂(𝔽ₚ) 的每个生成 d 元组上都给出第一个生成元，则约化长度至少为 2(p−1)。由此排除词长判据中的 n = d。</p>
+              <div><a href="https://lefttosolve.com/p/arxiv-2309.16252">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/NikolovRankLength.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/NikolovRankLength.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/NikolovRankLength.lean">Lean</a></div>
+            </li>
+            <li id="PillaiHeights">
+              <small>Pillai R3.H2</small>
+              <strong>皮莱方程的根基上界及其最优性</strong>
+              <p>证明 R3.H2 的严格加强式。允许正差值 c 变化时，即使 a = b = 1，指数 5/6 和常数 1 都不能统一降低。固定差值的有限性仍未解决。</p>
+              <div><a href="https://lefttosolve.com/p/Catalan.pillais_conjecture.R3.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/PillaiHeights.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/PillaiHeights.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/PillaiHeights.lean">Lean</a></div>
+            </li>
+            <li id="DecimalSixteen">
+              <small>MathOverflow 461569 · R1.H2</small>
+              <strong>两个十的幂与十六之和不为平方数</strong>
+              <p>对所有 A, B ≥ 2，证明 10^A + 10^B + 16 不是平方数，无需限制平方根大小。这排除了数位和为 9 的平方数以 16 结尾的情形，原问题的其他分支仍待处理。</p>
+              <div><a href="https://mathoverflow.net/questions/461569">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/DecimalSixteen.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/DecimalSixteen.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/DecimalSixteen.lean">Lean</a></div>
+            </li>
+            <li id="BlockDifferences">
+              <small>MathOverflow 293622</small>
+              <strong>指定最小元的单色立方体与混合差分</strong>
+              <p>证明 Prop(2,2,2,n) 对所有 n≥1 均不成立，Prop(3,3,3,3) 成立。对无限问题给出等价的有限矩阵判据，并排除各坐标的偏差分次数分别有固定上界的全部方案，即使这些上界无界增长。</p>
+              <div><a href="https://mathoverflow.net/questions/293622">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/BlockDifferences.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/BlockDifferences.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/BlockDifferences.lean">Lean</a></div>
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>有限区间证明 <small>3</small></summary>
+          <ul>
+            <li id="A131617IntervalCertificates">
+              <small>A131617</small>
+              <strong>三的幂含 5 的连续验证至一万亿</strong>
+              <p>两套精确程序覆盖 50,000,000,001 至 1,000,000,000,000，逐区间数位计数一致。Windows Lean 独立核查 500 个分段最深见证的具体数位。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617IntervalCertificates.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617IntervalCertificates.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617IntervalCertificates.lean">Lean</a></div>
+            </li>
+            <li id="A131617IntervalOne">
+              <small>A131617</small>
+              <strong>三的幂的末 146 位 · 第一段</strong>
+              <p>覆盖指数 1,000,000,001 至 1,000,500,000，两个端点均含在内。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617IntervalOne.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617IntervalOne.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617IntervalOne.lean">Lean</a></div>
+            </li>
+            <li id="A131617IntervalTwo">
+              <small>A131617</small>
+              <strong>三的幂的末 146 位 · 第二段</strong>
+              <p>覆盖指数 1,000,500,001 至 1,001,000,000，两个端点均含在内。</p>
+              <div><a href="https://oeis.org/A131617">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617IntervalTwo.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A131617IntervalTwo.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A131617IntervalTwo.lean">Lean</a></div>
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>有限博弈 <small>2</small></summary>
+          <ul>
+            <li id="A394517Seven">
+              <small>A394517</small>
+              <strong>七阶方格上的蛇与猎人</strong>
+              <p>证明 7×7 棋盘最优终局为 38 条边。Lean 内核检查阈值判定，两套独立程序复核上下界策略证书。</p>
+              <div><a href="https://oeis.org/A394517">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A394517Seven.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A394517Seven.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A394517Seven.lean">Lean</a></div>
+            </li>
+            <li id="ColorGameFreshMove">
+              <small>Vertex coloring game</small>
+              <strong>加入一种新颜色可逆转局势</strong>
+              <p>在 Antamansid 两个基例之外，构造三种旧颜色、八个空点的十一顶点反例，并给出防止逆转的匹配条件。增加预着色顶点和成对空点，把反例扩展到全部 k≥3、b≥7。反例的顶点连通度可任意大，同时直径至多为三。</p>
+              <div><a href="https://lefttosolve.com/p/wp-vertex-coloring-game.R1.H2.R2.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/ColorGameFreshMove.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/ColorGameFreshMove.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/ColorGameFreshMove.lean">Lean</a></div>
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>条件归约 <small>18</small></summary>
+          <ul>
+            <li id="Erdos64FourBridges">
+              <small>Erdős 64</small>
+              <strong>四条桥与二分图上的 Erdős–Gyárfás 猜想</strong>
+              <p>证明混色邻域子题 H2 蕴含全部最小度至少为三的非空有限二分图都含二幂圈。所得归约保留圈长。</p>
+              <div><a href="https://www.erdosproblems.com/64">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/Erdos64FourBridges.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/Erdos64FourBridges.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos64FourBridges.lean">Lean</a></div>
+            </li>
+            <li id="Erdos64RootOrderReduction">
+              <small>Erdős 64</small>
+              <strong>最小的两种图阶均强制出现八圈</strong>
+              <p>若根度为 d，根邻域独立，删根后二分，最小度至少为三且无四圈，则 n≤3d+2 强制出现八圈。剩余情形为最小度至少为三的顶点极小二分图，以及删根后为 2-退化图的非二分图。</p>
+              <div><a href="https://www.erdosproblems.com/64">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/Erdos64RootOrderReduction.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/Erdos64RootOrderReduction.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos64RootOrderReduction.lean">Lean</a></div>
+            </li>
+            <li id="A083557Descent">
+              <small>A083557</small>
+              <strong>最大素因子迭代的三步与四步下降</strong>
+              <p>在指定分支中证明短程下降，把余下情况归约到两种素数链。</p>
+              <div><a href="https://oeis.org/A083557">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A083557Descent.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A083557Descent.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A083557Descent.lean">Lean</a></div>
+            </li>
+            <li id="A160433PrimeOffsets">
+              <small>A160433</small>
+              <strong>阶乘之后的素数与合数偏移</strong>
+              <p>证明有任意大的素数具有合数偏移，并将首个素数的偏移问题归约到两类。</p>
+              <div><a href="https://oeis.org/A160433">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A160433PrimeOffsets.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A160433PrimeOffsets.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A160433PrimeOffsets.lean">Lean</a></div>
+            </li>
+            <li id="A217157RepeatedDigits">
+              <small>A217157</small>
+              <strong>幂的相邻重复数字与剩余类</strong>
+              <p>证明指定分支的 15,625 个子类中，15,623 类在前 15 次幂内有相邻重复数字。</p>
+              <div><a href="https://oeis.org/A217157">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A217157RepeatedDigits.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A217157RepeatedDigits.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A217157RepeatedDigits.lean">Lean</a></div>
+            </li>
+            <li id="A389368OrbitReduction">
+              <small>A389368</small>
+              <strong>前 100 个起点的轨道归约</strong>
+              <p>54 个起点在 20 步内到达 1，其余 46 个在 66 步内到达 12 个代表值之一。原有限子题与这 12 个代表值均到达 1 等价。</p>
+              <div><a href="https://oeis.org/A389368">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A389368OrbitReduction.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A389368OrbitReduction.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A389368OrbitReduction.lean">Lean</a></div>
+            </li>
+            <li id="Mo261700PolygonReduction">
+              <small>MathOverflow 261700</small>
+              <strong>Jordan 区域的不可见点对与 L 形极值</strong>
+              <p>递减紧集的不可见点对测度收敛，将 Jordan 区域猜想归约到有理多边形和周长逼近。对整个矩形切角族，求得唯一最优形状（相似意义下），并给出最优得分的严格有理界。</p>
+              <div><a href="https://mathoverflow.net/questions/261700">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/Mo261700PolygonReduction.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/Mo261700PolygonReduction.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/Mo261700PolygonReduction.lean">Lean</a></div>
+            </li>
+            <li id="A370394Partial">
+              <small>A370394</small>
+              <strong>A370394 的两类下降（部分证明）</strong>
+              <p>对模 13122 余 4275 或 13023 的每个起点，Lean 验证第 15 步严格下降到起点以下。余数 8649 类的最终下降仍待证明，无统一步数上界的纸面推导尚未形式化。</p>
+              <div><a href="https://lefttosolve.com/p/oeis-a370394.R1.H1.R1.H3">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A370394Partial.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A370394Partial.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A370394Partial.lean">Lean</a></div>
+            </li>
+            <li id="HardBitInversion">
+              <small>Fixed-advice inversion</small>
+              <strong>从难预测比特到固定建议下的求逆界</strong>
+              <p>证明两种预测器的精确计数恒等式。若比特难以预测、除可忽略的例外外同一像的所有原像比特相同，且验算候选原像的组合保持多项式时间，则固定建议下的求逆成功率可忽略。</p>
+              <div><a href="https://lefttosolve.com/p/ComplexityTheory.P_ne_NP.R4.H1.R1.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/HardBitInversion.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/HardBitInversion.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/HardBitInversion.lean">Lean</a></div>
+            </li>
+            <li id="BergeFourCut">
+              <small>Berge–Fulkerson</small>
+              <strong>四边割上的交替换色与完美匹配拼接</strong>
+              <p>证明两组匹配可独立换色，割的两侧有公共边界状态。若两类单侧延拓条件成立，则图上存在五个完美匹配，每条边至多用两次。</p>
+              <div><a href="https://lefttosolve.com/p/BergeFulkersonConjecture.berge_fulkerson_conjecture.R2.H1.R1.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/BergeFourCut.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/BergeFourCut.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/BergeFourCut.lean">Lean</a></div>
+            </li>
+            <li id="Erdos67Recurrent">
+              <small>Erdős 67 · R3.H2</small>
+              <strong>埃尔德什偏差问题中的回返序列与有限轨道</strong>
+              <p>把一致汉明分离的情形归约为两个命题。其一是取值有限、在正整数上非零的完全积性函数的部分和无界，其二是具有一致回返性质的无限轨道情形。两项均保留为假设。</p>
+              <div><a href="https://lefttosolve.com/p/Erdos67.erdos_67.R3.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/Erdos67Recurrent.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/Erdos67Recurrent.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos67Recurrent.lean">Lean</a></div>
+            </li>
+            <li id="Erdos86FaceIncrement">
+              <small>Erdős 86</small>
+              <strong>超立方体的平行面与两种密度增量</strong>
+              <p>证明两个无条件的选面引理。方向密度差异大时，或归一化度数方差大而单次翻转引起的变化小时，能选出边密度更高的低维面。剩余两项估计只涉及方向密度接近一致的无四圈子图。</p>
+              <div><a href="https://lefttosolve.com/p/Erdos86.erdos_86.R2.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/Erdos86FaceIncrement.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/Erdos86FaceIncrement.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos86FaceIncrement.lean">Lean</a></div>
+            </li>
+            <li id="NikolovFiltration">
+              <small>Nikolov Conjecture A</small>
+              <strong>Nikolov 猜想 A 的有限词长判据</strong>
+              <p>证明各阶有限测试都有解，且通过更高阶测试的词和代换也通过所有低阶测试。在有界共轭生成假设下，猜想 A 等价于固定变量数后最短词长有统一上界。</p>
+              <div><a href="https://lefttosolve.com/p/arxiv-2309.16252">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/NikolovFiltration.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/NikolovFiltration.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/NikolovFiltration.lean">Lean</a></div>
+            </li>
+            <li id="A284024TwoSites">
+              <small>OEIS A284024</small>
+              <strong>规则 782 的双格判据与四代延迟</strong>
+              <p>第 25 代起，格点 (3,2) 在所有奇数代熄灭，当且仅当两种局部图案始终不出现。这一判据推出 (4,1) 在所需时刻点亮。两种图案的全程排除仍待证明。</p>
+              <div><a href="https://lefttosolve.com/p/oeis-a284024.R1.H2.R1.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A284024TwoSites.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A284024TwoSites.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A284024TwoSites.lean">Lean</a></div>
+            </li>
+            <li id="BogdanovDyadicBlocks">
+              <small>MathOverflow 282159</small>
+              <strong>博格丹诺夫递推中的二进制进位</strong>
+              <p>对奇数偏移量，证明 8 的倍数处的乘积被 16 整除，并证明高起始赋值下的分块增益。一般的 2 幂整除结论还需两条关于低起始赋值取等情形的假设。</p>
+              <div><a href="https://lefttosolve.com/p/mo-282159.R1.H2.R1.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/BogdanovDyadicBlocks.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/BogdanovDyadicBlocks.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/BogdanovDyadicBlocks.lean">Lean</a></div>
+            </li>
+            <li id="ThreeHalvesEntropy">
+              <small>Powers of 3/2</small>
+              <strong>三的幂中相邻两段二进制位的熵</strong>
+              <p>两个相邻位段的熵亏与互信息给出固定频率指数和的有限上界。若这两项在指定尺度上次线性增长，可推出所有奇数频率和奇数除以 3 的幂对应的均值趋于零。两项渐近条件仍待证明。</p>
+              <div><a href="https://lefttosolve.com/p/Equidistribution.isEquidistributedModuloOne_three_halves_pow.R1.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/ThreeHalvesEntropy.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/ThreeHalvesEntropy.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/ThreeHalvesEntropy.lean">Lean</a></div>
+            </li>
+            <li id="BernoulliLayers">
+              <small>MO 514729</small>
+              <strong>加权伯努利和的分层凹性判据</strong>
+              <p>证明有界分支 n ≤ 2 的全部情形。在各层输出互不相交时，每个和至多有四种表示即可推出熵凹性。一般情形仍需控制固定层熵的局部下降和混合层的不放回抽样乘积。</p>
+              <div><a href="https://lefttosolve.com/p/mo-514729.R2.H1">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/BernoulliLayers.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/BernoulliLayers.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/BernoulliLayers.lean">Lean</a></div>
+            </li>
+            <li id="ConvexChainRanks">
+              <small>Erdős–Szekeres</small>
+              <strong>凸多边形的端点链长证书</strong>
+              <p>在固定的三元方向配置上证明避开长正链和凸多边形等价于存在有界链长表。若 32 个点中仅一处出现长链对，其余宽度分布必为 1、5、10、10、5。32 点排除条件与递推条件仍待证明。</p>
+              <div><a href="https://lefttosolve.com/p/opg-erdos-szekeres-conjecture.R3.H2">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/ConvexChainRanks.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/ConvexChainRanks.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/ConvexChainRanks.lean">Lean</a></div>
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>既有结果的形式化改写 <small>7</small></summary>
+          <ul>
+            <li id="MO301126">
+              <small>MO 301126</small>
+              <strong>三个有界幂和的有限判定</strong>
+              <p>用三根扰动刻画三次幂和最大点，再由低值的重数给出有限判定。</p>
+              <div><a href="https://mathoverflow.net/questions/301126">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/MO301126.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/MO301126.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/MO301126.lean">Lean</a></div>
+            </li>
+            <li id="MO426220">
+              <small>MO 426220</small>
+              <strong>反向谱半径不等式的矩阵反例</strong>
+              <p>两个三阶矩阵的任意标量线性组合都幂零，相应正映射却不幂零。</p>
+              <div><a href="https://mathoverflow.net/questions/426220">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/MO426220.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/MO426220.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/MO426220.lean">Lean</a></div>
+            </li>
+            <li id="MO433111">
+              <small>MO 433111</small>
+              <strong>约数循环排列的不等式反例</strong>
+              <p>给出 554,400 的 216 个约数的一种排列，逐项有理上界之和小于 108。</p>
+              <div><a href="https://mathoverflow.net/questions/433111">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/MO433111.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/MO433111.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/MO433111.lean">Lean</a></div>
+            </li>
+            <li id="MSE3754342">
+              <small>MSE 3754342</small>
+              <strong>分母小数迭代的有理不动点</strong>
+              <p>从 1/1 出发，分母与商恒为 1，否定极限总为无理数的断言。</p>
+              <div><a href="https://math.stackexchange.com/questions/3754342">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/MSE3754342.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/MSE3754342.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/MSE3754342.lean">Lean</a></div>
+            </li>
+            <li id="A005310">
+              <small>A005310</small>
+              <strong>费米弦态数生成函数的七次系数</strong>
+              <p>用稀疏卷积计算前八项，在七次项反驳所提有理生成函数。</p>
+              <div><a href="https://oeis.org/A005310">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A005310.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A005310.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A005310.lean">Lean</a></div>
+            </li>
+            <li id="A188484">
+              <small>A188484</small>
+              <strong>因子和盈量为奇数平方的例子</strong>
+              <p>直接计算 550,564 的正因子和，得到盈量 203²。</p>
+              <div><a href="https://oeis.org/A188484">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/A188484.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/A188484.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/A188484.lean">Lean</a></div>
+            </li>
+            <li id="Erdos723Weight19Layouts">
+              <small>Erdős 723</small>
+              <strong>十阶射影平面的权重 19 构型</strong>
+              <p>66 种构型中，Lean 直接排除 17 种。另有 4 种归约到权重 16，余下 45 种进入主搜索。已独立枚举全部 56,157,420 个带标号的内部排法。补充 Lean 证明表明，阶数不超过 11 时，可能的非素数幂阶数只有 10。</p>
+              <div><a href="https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11">原题</a><a href="https://github.com/mohui666/math/blob/main/preprints/zh/Erdos723Weight19Layouts.pdf">中文 PDF</a><a href="https://github.com/mohui666/math/blob/main/preprints/en/Erdos723Weight19Layouts.pdf" lang="en">English PDF</a><a href="https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos723Weight19Layouts.lean">Lean</a></div>
+            </li>
+          </ul>
+        </details>
+      </section>
+    </article>
+  </main>
+  <footer class="foot">
+    <a href="../">← 所有文章</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

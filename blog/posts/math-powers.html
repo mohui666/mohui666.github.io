@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="3 的 91 次幂有 44 位，一个 5 都没有。再乘一次 3 呢？这里可以自己换指数，也可以从末尾开始数。">
+  <meta name="theme-color" content="#c4e0f7">
+  <title>3 的幂里，下一个 5 藏在哪儿？ · 默绘的博客</title>
+  <link rel="icon" href="../../profile/assets/boat.svg">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../js/site.js"></script>
+  <script src="../../profile/theme.js" defer></script>
+  <script src="../js/reader.js" defer></script>
+  <script src="../js/examples.js" defer></script>
+</head>
+<body class="reading">
+  <header class="bar">
+    <a class="back" href="../"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>博客</a>
+    <div class="actions"><a href="../../profile/">主页</a></div>
+  </header>
+  <main class="reader">
+    <article class="post-body">
+      <p class="kicker">数学 · 数论</p>
+      <h1>3 的幂里，下一个 5 藏在哪儿？</h1>
+      <p class="blog-meta"><time datetime="2026-12-13">2026-12-13</time><span>OEIS A131617</span></p>
+      <p>把 3 连乘 91 次，写出来是</p>
+      <p class="equation digits">26183890704263137277674192438430182020124347</p>
+      <p>从左往右看一遍，再从右往左看一遍。44 个数字，唯独没有 5。乘上一个 3，开头马上变成了 78<strong>55</strong>。</p>
+      <figure hidden class="demo powers">
+        <div class="pick">
+          <label for="exponent">指数 k</label>
+          <input type="number" id="exponent" value="92" min="0" max="1000" inputmode="numeric">
+          <button type="button">91</button><button type="button">92</button><button type="button">100</button><button type="button">1000</button>
+        </div>
+        <output class="digits" for="exponent"></output>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <h2 id="question">如果一直乘下去呢</h2>
+      <p><a href="https://oeis.org/A131617">A131617</a> 收集的是使 3<sup>k</sup> 的十进制写法里没有 5 的非负指数 k。问题是，<strong>91 会不会是最后一个？</strong>目前这一步仍然没有证明。</p>
+      <p>上面这个小计算器把整个数写了出来。把 k 换成一万亿，单是结果就有四千多亿位。真要检查一串这样的指数，可以换个做法。只要在末尾的一小段里看到一个 5，这一项就检查完了。</p>
+      <h2 id="position">有时能提前指出是哪一位</h2>
+      <p>试试上面的 100 和 1000。把个位记成第 0 位，3<sup>100</sup> 从右数第 5 位是 5，3<sup>1000</sup> 从右数第 6 位也是 5。指数多写一个零，这个位置就往左走一格。</p>
+      <p>更一般地，取 k = 10<sup>m</sup>，只要 m ≥ 2，第 m + 3 位就一定是 5。这个结论对所有这样的 m 都成立。<a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617MovingDigits.pdf">移动数位的证明</a>里还讨论了在 10<sup>m</sup> 前面乘一个固定整数后，偏移量会怎样变。</p>
+      <h2 id="sparse">把指数写得很长，但只点亮几位</h2>
+      <p>比如 k = 10<sup>200</sup> + 7。这个指数有 201 位，却只有开头的 1 和末尾的 7 两个非零数字。它早就超出逐项计算的范围了，仍然落在另一个已经证明的结论里。</p>
+      <p>对所有大于 91、十进制表示里<strong>至多有五个非零数字</strong>的指数 k，3<sup>k</sup> 都含有 5。这里限制的是 k 的写法，各位之间隔多少个零都可以。<a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617ThreeDigits.pdf">从三位扩展到五位的证明</a>把无限多种间距归到有限情形，再对这些情形做计算核查。</p>
+      <h2 id="limit">一万亿这条线</h2>
+      <p>逐项检查目前推进到 10<sup>12</sup>。从 50,000,000,001 到 1,000,000,000,000 的这一段，两套程序逐段核对了数位计数。Lean 另外检查了 500 个分段中最深的见证数位。<a href="https://github.com/mohui666/math/tree/main/computations/A131617IntervalCertificates">程序和数据</a>都在仓库里。</p>
+      <p>有没有可能每次只看末尾固定的几百位就够了？<a href="https://github.com/mohui666/math/blob/main/preprints/zh/A131617DeepSuffix.pdf">无 5 后缀的构造</a>给出了任意长、完全避开 5 的末尾。一个数的尾巴可以藏得很好，前面却仍有一个 5。所以「还没看到」和「整个数里没有」，距离可能非常远。</p>
+      <p><a href="math-index.html?q=A131617#catalogue">查看 A131617 的所有笔记、论文和 Lean 文件 →</a></p>
+    </article>
+  </main>
+  <footer class="foot">
+    <a href="../">← 所有文章</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

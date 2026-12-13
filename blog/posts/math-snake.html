@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="在 7 × 7 个格点上，一个人想把蛇拉长，另一个人想尽早堵死它。第一步有 84 种画法，转一转棋盘，只剩 12 种。">
+  <meta name="theme-color" content="#c4e0f7">
+  <title>蛇与猎人，为什么是 38 条边？ · 默绘的博客</title>
+  <link rel="icon" href="../../profile/assets/boat.svg">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../js/site.js"></script>
+  <script src="../../profile/theme.js" defer></script>
+  <script src="../js/reader.js" defer></script>
+  <script src="../js/examples.js" defer></script>
+</head>
+<body class="reading">
+  <header class="bar">
+    <a class="back" href="../"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>博客</a>
+    <div class="actions"><a href="../../profile/">主页</a></div>
+  </header>
+  <main class="reader">
+    <article class="post-body">
+      <p class="kicker">数学 · 有限博弈</p>
+      <h1>蛇与猎人，为什么是 38 条边？</h1>
+      <p class="blog-meta"><time datetime="2026-12-13">2026-12-13</time><span>OEIS A394517</span></p>
+      <p>画出一条长 38 格的蛇，离这道题的答案还有多远？</p>
+      <p>如果每一步都由一个人画，蛇能从左到右、再从右到左，把七行走满，一共 48 条边。但这里有两个人轮流接笔，其中一个人专门捣乱。</p>
+      <h2 id="opening">第一笔从哪里起</h2>
+      <p>棋盘上有 7 × 7 个格点。蛇先连两个横向或纵向相邻的点。接着猎人走，再轮到蛇。两个人都可以从<strong>任意一端</strong>延长一格，但不能碰已用过的点。等两头都堵住，数的是边。经过 39 个点，得分就是 38。</p>
+      <p>横着画有 7 行，每行 6 条边。竖着一样多，合起来是 84。把纸转一转、翻个面，角落里横着的一笔就能变成竖着的一笔，它们留给下一手的选择完全相同。</p>
+      <figure hidden class="demo orbit">
+        <svg viewBox="-13 -13 230 230" role="img" aria-label="七乘七格点和所有对称等价的起手边"></svg>
+        <figcaption>
+          <label for="edge">换个开局</label>
+          <select id="edge" aria-label="选择一种开局"></select>
+          <output aria-live="polite"></output>
+          <small>橙色是选中的一笔，蓝色是旋转或翻面后能得到的其他位置。格点从 0 开始，逐行编号。</small>
+        </figcaption>
+      </figure>
+      <h2 id="lower">蛇只要挑一个开局</h2>
+      <p>要证明「至少 38」，蛇可以挑自己最喜欢的第一笔。下界证书选了左上角向右，也就是 0 连到 1。轮到蛇时，给出一个能继续的选择就够了。轮到猎人时，必须把所有合法走法都接住。这样无论猎人怎么堵，蛇都有办法画到第 38 条边。</p>
+      <h2 id="upper">猎人得接住每一个开局</h2>
+      <p>反过来，要证明「到不了 39」，就不能让蛇只从角上出发了。把 84 条起手边按对称性分成 12 类，猎人对每一类都要有对策。这回由猎人指定一步，逐个检查蛇的回答。</p>
+      <p>有时不用等到终局。假设已经走了 32 条边，棋盘上还空着 16 个点。但如果从两个端点出发，只能沿空点摸到其中 6 个，剩下的就算还空着，也永远用不上。此时最多走到 32 + 6 = 38，可以停算了。</p>
+      <h2 id="check">两份证书各记一半的选择</h2>
+      <p>两份证书记下不足 24 条边时各自一方的选择。到第 24 条边，余下的部分交给 Lean 和 C++ 两个检查器各算一遍。Lean 内核证明了可达区域上界，以及两个阈值与最优值的关系。具体的 38 和 39 这两次判定由编译后的程序复核。</p>
+      <p>于是蛇能保住 38，猎人能挡住 39。这个结论只说 <strong>7 × 7</strong>。<a href="https://lefttosolve.com/p/mo-244949">Left to Solve 登记的那一题</a>问的是 6 × 6。</p>
+      <p><a href="https://oeis.org/A394517">数列原题</a>　<a href="https://github.com/mohui666/math/blob/main/preprints/zh/A394517Seven.pdf">中文证明</a>　<a href="https://github.com/mohui666/math/tree/main/computations/A394517">证书和复核命令</a></p>
+    </article>
+  </main>
+  <footer class="foot">
+    <a href="../">← 所有文章</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

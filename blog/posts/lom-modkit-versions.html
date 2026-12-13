@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="从八月那次试玩失败讲起。中间换过编辑器，支持了原版整章和多工程。文末收了 v1.1.0 之后的 80 次发布。">
+  <meta name="theme-color" content="#c4e0f7">
+  <title>从第一次按 F5，到同时写两部剧本 · 默绘的博客</title>
+  <link rel="icon" href="../../profile/assets/boat.svg">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../js/site.js"></script>
+  <script src="../../profile/theme.js" defer></script>
+  <script src="../js/reader.js" defer></script>
+</head>
+<body class="reading">
+  <header class="bar">
+    <a class="back" href="../"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>博客</a>
+    <div class="actions"><a href="../../profile/">主页</a></div>
+  </header>
+  <main class="reader">
+    <article class="post-body">
+      <p class="kicker">活侠传 · Modkit</p>
+      <h1>从第一次按 F5，到同时写两部剧本</h1>
+      <p class="blog-meta"><time datetime="2026-12-13">2026-12-13</time><span>v1.1.1 至 v1.6.27</span></p>
+      <p><a href="lom-modkit-2026-08-18.html">八月的最后一篇日志</a>写到 MOD 终于有了独立存档。紧接着碰到一件有点尴尬的事。第一次装工具的玩家，可能连开头那份档都建不出来。</p>
+      <p><a href="#versions">直接查版本 ↓</a></p>
+      <h2 id="steam">八月，第一份存档</h2>
+      <p>在编辑器里按 F5，游戏能启动。可新建战役时，游戏还要向 Steam 取用户 ID。直接运行 <code>Mortal.exe</code>，这一步需要的 Steam 环境未必已经就绪。</p>
+      <p><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.1.1">v1.1.1</a> 让 F5 改由 Steam 启动游戏。这个问题最容易在第一天遇到，开发时却很容易漏掉，因为手边往往已经有一份存档了。</p>
+      <h2 id="rust">十月，先让旧作品继续跑</h2>
+      <p>《活侠传》更新到 64 位。<a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.2.0">v1.2.0</a> 发布了原生 Rust 编辑器和编译器，安装时会识别游戏的位数，给它配套的加载组件。旧作品用的 <code>.lommod</code> v3 格式保留了下来。</p>
+      <p>紧跟着的 <a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.0">v1.3.0</a> 加入事件任务。想跟着做一次的话，这一版的发布页还留着中文演示、字幕和配套工程。</p>
+      <h2 id="workspace">十一月，借另一部剧本里的三步</h2>
+      <p><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.0">v1.4.0</a> 可以做自己的物品、功法和招式。<a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.9">v1.4.9</a> 又把原版整章带进了编辑器。一次要写很多章，也可以从 <a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.0">v1.5.0</a> 开始用 Python 批量生成，再回到编辑器改对白。</p>
+      <p>对着两个工程来回改的时候，我更在意一件小事。能不能把另一部剧本里的条件判断，连同两边的对白，一次复制过来？</p>
+      <p><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.0">v1.6.0</a> 可以同时开几个工程。选中这三步一起复制，粘贴过去会重新编号，选中步骤之间的连线会留下。粘错了，撤销一次就能收回，另一个标签里的修改记录也还在。</p>
+      <h2 id="return">十二月，从哪里来，回哪里去</h2>
+      <p>插进原版的一段戏，最后得回到正确的那一句。十二月几次更新正好可以串起来读。<a href="lom-modkit-chapter.html">整章编辑与差量导出</a>讲的是改哪些、包里带哪些。<a href="lom-modkit-duel.html">决斗的第三条线</a>讲的是打满回合，该把人送到哪一步。</p>
+      <h2 id="versions">80 次发布</h2>
+      <p>从 2026 年 8 月 29 日的 v1.1.1 到 12 月 11 日的 v1.6.27。日期按北京时间排列，点版本可以去 GitHub 看当时的说明和附件。更早的版本见<a href="lom-modkit-since-v0.7.html">八月回顾</a>。</p>
+      <section data-heading="versions" class="directory versions" aria-label="搜索版本、日期或更新内容">
+        <label hidden><input type="search" class="lookup" placeholder="搜索版本、日期或更新内容" aria-label="搜索版本、日期或更新内容"><output role="status"></output></label>
+        <details open>
+          <summary>2026 年 12 月 <small>10</small></summary>
+          <ul>
+            <li id="v1.6.27"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.27"><time datetime="2026-12-11">12.11</time> <b>v1.6.27</b> <span>决斗支持独立僵持分支</span></a></li>
+            <li id="v1.6.26"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.26"><time datetime="2026-12-09">12.09</time> <b>v1.6.26</b> <span>原版指令库与咖啡伴侣兼容</span></a></li>
+            <li id="v1.6.25"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.25"><time datetime="2026-12-09">12.09</time> <b>v1.6.25</b> <span>修复特效旋转、自动对白与结局插图</span></a></li>
+            <li id="v1.6.24"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.24"><time datetime="2026-12-08">12.08</time> <b>v1.6.24</b> <span>原版整章差量导出与剧情续接</span></a></li>
+            <li id="v1.6.23"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.23"><time datetime="2026-12-07">12.07</time> <b>v1.6.23</b> <span>适配活侠传 6001.3 与剧情演出修复</span></a></li>
+            <li id="v1.6.22"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.22"><time datetime="2026-12-06">12.06</time> <b>v1.6.22</b> <span>修复结局左图并支持传奇文本</span></a></li>
+            <li id="v1.6.21"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.21"><time datetime="2026-12-05">12.05</time> <b>v1.6.21</b> <span>改进大工程读写与决斗续接</span></a></li>
+            <li id="v1.6.20"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.20"><time datetime="2026-12-04">12.04</time> <b>v1.6.20</b> <span>修复播放特效时剧情提前退出</span></a></li>
+            <li id="v1.6.19"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.19"><time datetime="2026-12-03">12.03</time> <b>v1.6.19</b> <span>对白自动播放可设置播完停留</span></a></li>
+            <li id="v1.6.18"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.18"><time datetime="2026-12-01">12.01</time> <b>v1.6.18</b> <span>决斗扩展、多条件判定与连续对白</span></a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>2026 年 11 月 <small>61</small></summary>
+          <ul>
+            <li id="v1.6.15"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.15"><time datetime="2026-11-29">11.29</time> <b>v1.6.15</b> <span>议题面板与 MOD 工坊改版</span></a></li>
+            <li id="v1.6.14"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.14"><time datetime="2026-11-28">11.28</time> <b>v1.6.14</b> <span>全场人物明暗与决斗回合对白</span></a></li>
+            <li id="v1.6.13"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.13"><time datetime="2026-11-26">11.26</time> <b>v1.6.13</b> <span>事件触发提醒与书页图片调整提示</span></a></li>
+            <li id="v1.6.12"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.12"><time datetime="2026-11-25">11.25</time> <b>v1.6.12</b> <span>咖啡伴侣兼容修复与事件图拖动</span></a></li>
+            <li id="v1.6.11"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.11"><time datetime="2026-11-24">11.24</time> <b>v1.6.11</b> <span>GIF 动图、片段录制与试玩响应</span></a></li>
+            <li id="v1.6.9"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.9"><time datetime="2026-11-24">11.24</time> <b>v1.6.9</b> <span>原版剧情编辑、检索与旧档续玩</span></a></li>
+            <li id="v1.6.8"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.8"><time datetime="2026-11-22">11.22</time> <b>v1.6.8</b> <span>战斗音乐与游戏更新适配</span></a></li>
+            <li id="v1.6.7"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.7"><time datetime="2026-11-22">11.22</time> <b>v1.6.7</b> <span>编辑性能、姓名与能力显示修复</span></a></li>
+            <li id="v1.6.6"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.6"><time datetime="2026-11-21">11.21</time> <b>v1.6.6</b> <span>编辑器响应与下载加速</span></a></li>
+            <li id="v1.6.5"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.5"><time datetime="2026-11-21">11.21</time> <b>v1.6.5</b> <span>立绘恢复、自动保存检查点与下载回退</span></a></li>
+            <li id="v1.6.4"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.4"><time datetime="2026-11-19">11.19</time> <b>v1.6.4</b> <span>一键安装与反馈</span></a></li>
+            <li id="v1.6.3"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.3"><time datetime="2026-11-19">11.19</time> <b>v1.6.3</b> <span>原版剧情检索与开发跳转改进</span></a></li>
+            <li id="v1.6.2"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.2"><time datetime="2026-11-16">11.16</time> <b>v1.6.2</b> <span>开发工具完善与决斗修复</span></a></li>
+            <li id="v1.6.1"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.1"><time datetime="2026-11-16">11.16</time> <b>v1.6.1</b> <span>固定字号与旧工程创作改进</span></a></li>
+            <li id="v1.6.0"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.6.0"><time datetime="2026-11-15">11.15</time> <b>v1.6.0</b> <span>后台原生视频与多工程创作</span></a></li>
+            <li id="v1.5.20"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.20"><time datetime="2026-11-14">11.14</time> <b>v1.5.20</b> <span>编辑性能、主题与同时演出改进</span></a></li>
+            <li id="v1.5.19"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.19"><time datetime="2026-11-14">11.14</time> <b>v1.5.19</b> <span>图片过渡修复、素材补齐与体积优化</span></a></li>
+            <li id="v1.5.18"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.18"><time datetime="2026-11-14">11.14</time> <b>v1.5.18</b> <span>人物明暗、气泡与预览素材修复</span></a></li>
+            <li id="v1.5.17"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.17"><time datetime="2026-11-13">11.13</time> <b>v1.5.17</b> <span>默认参数与常用入口改进</span></a></li>
+            <li id="v1.5.16"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.16"><time datetime="2026-11-13">11.13</time> <b>v1.5.16</b> <span>声音同步预览与剧情编写改进</span></a></li>
+            <li id="v1.5.15"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.15"><time datetime="2026-11-13">11.13</time> <b>v1.5.15</b> <span>同时动作、图片缩放与 Host 性能优化</span></a></li>
+            <li id="v1.5.14"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.14"><time datetime="2026-11-12">11.12</time> <b>v1.5.14</b> <span>创作入口、换表情变亮与预览改进</span></a></li>
+            <li id="v1.5.13"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.13"><time datetime="2026-11-12">11.12</time> <b>v1.5.13</b> <span>自定义物品图与上下键预览</span></a></li>
+            <li id="v1.5.12"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.12"><time datetime="2026-11-12">11.12</time> <b>v1.5.12</b> <span>旗标用途搜索、Z轴排序与启动修复</span></a></li>
+            <li id="v1.5.11"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.11"><time datetime="2026-11-12">11.12</time> <b>v1.5.11</b> <span>项目合并、条件编辑修复与事件测试</span></a></li>
+            <li id="v1.5.10"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.10"><time datetime="2026-11-11">11.11</time> <b>v1.5.10</b> <span>人物传记、MOD 管理与滤镜性能修复</span></a></li>
+            <li id="v1.5.9"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.9"><time datetime="2026-11-09">11.09</time> <b>v1.5.9</b> <span>自定义大图与纯底色渐变</span></a></li>
+            <li id="v1.5.8"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.8"><time datetime="2026-11-09">11.09</time> <b>v1.5.8</b> <span>独立天赋与 Host 防降级</span></a></li>
+            <li id="v1.5.7"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.7"><time datetime="2026-11-09">11.09</time> <b>v1.5.7</b> <span>图片中文名称与说明</span></a></li>
+            <li id="v1.5.6"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.6"><time datetime="2026-11-09">11.09</time> <b>v1.5.6</b> <span>Windows 输入法退格修复</span></a></li>
+            <li id="v1.5.5"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.5"><time datetime="2026-11-09">11.09</time> <b>v1.5.5</b> <span>修改姓名与称号</span></a></li>
+            <li id="v1.5.4"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.4"><time datetime="2026-11-09">11.09</time> <b>v1.5.4</b> <span>修改人物称号与天命轮盘修复</span></a></li>
+            <li id="v1.5.3"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.3"><time datetime="2026-11-09">11.09</time> <b>v1.5.3</b> <span>按对白长度调整自动播放间隔</span></a></li>
+            <li id="v1.5.2"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.2"><time datetime="2026-11-09">11.09</time> <b>v1.5.2</b> <span>人物旋转方向与圈数</span></a></li>
+            <li id="v1.5.1"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.1"><time datetime="2026-11-09">11.09</time> <b>v1.5.1</b> <span>批量拖动步骤与画外音</span></a></li>
+            <li id="v1.5.0"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.5.0"><time datetime="2026-11-08">11.08</time> <b>v1.5.0</b> <span>Python 多章剧本与命令行工具</span></a></li>
+            <li id="v1.4.19"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.19"><time datetime="2026-11-08">11.08</time> <b>v1.4.19</b> <span>单文件编辑器</span></a></li>
+            <li id="v1.4.18"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.18"><time datetime="2026-11-08">11.08</time> <b>v1.4.18</b> <span>旧版 MOD 打开兼容修复</span></a></li>
+            <li id="v1.4.17"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.17"><time datetime="2026-11-08">11.08</time> <b>v1.4.17</b> <span>试玩、震动与 Lua 导入修复</span></a></li>
+            <li id="v1.4.16"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.16"><time datetime="2026-11-08">11.08</time> <b>v1.4.16</b> <span>角色列表筛选与音频试听修正</span></a></li>
+            <li id="v1.4.15"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.15"><time datetime="2026-11-07">11.07</time> <b>v1.4.15</b> <span>自动保存、滤镜预览与人物清场时长</span></a></li>
+            <li id="v1.4.14"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.14"><time datetime="2026-11-07">11.07</time> <b>v1.4.14</b> <span>更新进度、菜单整理与音频试听</span></a></li>
+            <li id="v1.4.13"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.13"><time datetime="2026-11-07">11.07</time> <b>v1.4.13</b> <span>预览拖动位移插入修复</span></a></li>
+            <li id="v1.4.12"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.12"><time datetime="2026-11-07">11.07</time> <b>v1.4.12</b> <span>路线图与流程图连线优化</span></a></li>
+            <li id="v1.4.11"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.11"><time datetime="2026-11-07">11.07</time> <b>v1.4.11</b> <span>原版整章、路线图与多语言修复</span></a></li>
+            <li id="v1.4.10"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.10"><time datetime="2026-11-06">11.06</time> <b>v1.4.10</b> <span>预览与创作优化</span></a></li>
+            <li id="v1.4.9"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.9"><time datetime="2026-11-06">11.06</time> <b>v1.4.9</b> <span>原版剧情编辑</span></a></li>
+            <li id="v1.4.8"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.8"><time datetime="2026-11-05">11.05</time> <b>v1.4.8</b> <span>问题修复</span></a></li>
+            <li id="v1.4.7"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.7"><time datetime="2026-11-05">11.05</time> <b>v1.4.7</b> <span>选择框与音乐名称</span></a></li>
+            <li id="v1.4.6"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.6"><time datetime="2026-11-05">11.05</time> <b>v1.4.6</b> <span>立绘与气泡对齐</span></a></li>
+            <li id="v1.4.5"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.5"><time datetime="2026-11-05">11.05</time> <b>v1.4.5</b> <span>原版特效按需预览与演出控制</span></a></li>
+            <li id="v1.4.4"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.4"><time datetime="2026-11-05">11.05</time> <b>v1.4.4</b> <span>预览布局、气泡演出与章节管理</span></a></li>
+            <li id="v1.4.3"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.3"><time datetime="2026-11-05">11.05</time> <b>v1.4.3</b> <span>原版人物补绘与完整游玩包</span></a></li>
+            <li id="v1.4.2"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.2"><time datetime="2026-11-04">11.04</time> <b>v1.4.2</b> <span>正式版 · 气泡定位与书页事件</span></a></li>
+            <li id="v1.4.1"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.1"><time datetime="2026-11-04">11.04</time> <b>v1.4.1</b> <span>正式版 · 配角独立气泡与 1.4 功能整合</span></a></li>
+            <li id="v1.4.0"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.4.0"><time datetime="2026-11-03">11.03</time> <b>v1.4.0</b> <span>公开测试版 · 自定义玩法与 MOD 存档</span></a></li>
+            <li id="v1.3.10"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.10"><time datetime="2026-11-02">11.02</time> <b>v1.3.10</b> <span>修复人物位移、再次登场与屏外闪现</span></a></li>
+            <li id="v1.3.9"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.9"><time datetime="2026-11-02">11.02</time> <b>v1.3.9</b> <span>Rust 原生并行更新与退出清理</span></a></li>
+            <li id="v1.3.8"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.8"><time datetime="2026-11-02">11.02</time> <b>v1.3.8</b> <span>修复退出后目录占用与立绘预览留白</span></a></li>
+            <li id="v1.3.7"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.7"><time datetime="2026-11-01">11.01</time> <b>v1.3.7</b> <span>补齐原版属性与心上人检定</span></a></li>
+            <li id="v1.3.6"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.6"><time datetime="2026-11-01">11.01</time> <b>v1.3.6</b> <span>独立换表情、表情气泡与旁白靠左</span></a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>2026 年 10 月 <small>8</small></summary>
+          <ul>
+            <li id="v1.3.5"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.5"><time datetime="2026-10-30">10.30</time> <b>v1.3.5</b> <span>独立文件更新、启动静默检查与设置重整</span></a></li>
+            <li id="v1.3.4"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.4"><time datetime="2026-10-30">10.30</time> <b>v1.3.4</b> <span>统一版本、设置分组与启动静默检查更新</span></a></li>
+            <li id="v1.3.3"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.3"><time datetime="2026-10-30">10.30</time> <b>v1.3.3</b> <span>编辑器内检查更新与直接覆盖重启</span></a></li>
+            <li id="v1.3.2"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.2"><time datetime="2026-10-30">10.30</time> <b>v1.3.2</b> <span>MOD 加载与时间节点修复</span></a></li>
+            <li id="v1.3.1"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.1"><time datetime="2026-10-25">10.25</time> <b>v1.3.1</b> <span>创作流程、图片预览与旧 Lua 导入更新</span></a></li>
+            <li id="v1.3.0"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.3.0"><time datetime="2026-10-25">10.25</time> <b>v1.3.0</b> <span>事件任务与 Windows 编辑器</span></a></li>
+            <li id="v1.2.1"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.2.1"><time datetime="2026-10-18">10.18</time> <b>v1.2.1</b> <span>内容库导入与必填提示修复</span></a></li>
+            <li id="v1.2.0"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.2.0"><time datetime="2026-10-17">10.17</time> <b>v1.2.0</b> <span>Rust 编辑器与 64 位游戏适配</span></a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>2026 年 8 月 <small>1</small></summary>
+          <ul>
+            <li id="v1.1.1"><a href="https://github.com/mohui666/lom_modkit/releases/tag/v1.1.1"><time datetime="2026-08-29">08.29</time> <b>v1.1.1</b> <span>首次 F5 试玩与发布检查修复</span></a></li>
+          </ul>
+        </details>
+      </section>
+    </article>
+  </main>
+  <footer class="foot">
+    <a href="../">← 所有文章</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,22 +1,24 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Koozhan 中转站实测避雷：同一轮 Codex Agent 工作流中短时间连续三次 429 Too Many Requests，三个不同 request id，全部 exceeded retry limit；后续想退出时，我这边剩余余额也无法退款。">
-    <link rel="icon" href="../../images/cover.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../../css/subpage.css" type="text/css">
-    <link rel="stylesheet" href="../../css/blog.css" type="text/css">
-    <title>Koozhan 中转站避雷：连续 429 把 Codex 干碎了</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Koozhan 中转站实测避雷：同一轮 Codex Agent 工作流中短时间连续三次 429 Too Many Requests，三个不同 request id，全部 exceeded retry limit；后续想退出时，我这边剩余余额也无法退款。">
+  <meta name="theme-color" content="#c4e0f7">
+  <title>Koozhan 中转站避雷：连续 429 把 Codex 干碎了</title>
+  <link rel="icon" href="../../profile/assets/boat.svg">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../js/site.js"></script>
+  <script src="../../profile/theme.js" defer></script>
+  <script src="../js/reader.js" defer></script>
 </head>
-<body>
-    <main class="subpage-shell">
-        <nav class="top-nav" aria-label="页面导航">
-            <a class="nav-pill" href="../index.html">← Blog</a>
-            <a class="nav-pill" href="../../index.html">主页</a>
-        </nav>
-
-        <article class="content-card post-body">
+<body class="reading">
+  <header class="bar">
+    <a class="back" href="../"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>博客</a>
+    <div class="actions"><a href="../../profile/">主页</a></div>
+  </header>
+  <main class="reader">
+    <article class="content-card post-body">
             <p class="kicker">中转站 · Codex · 429 · 避雷</p>
             <h1>Koozhan 中转站避雷：连续 429 把 Codex 干碎了</h1>
             <p class="blog-meta">
@@ -121,6 +123,10 @@ exceeded retry limit</code></pre>
             <p><strong>我个人实测后的评价：Koozhan 这次的表现就是黑心中转，体验司马。</strong></p>
             <p>连续 429、三个 request id、全部 retry limit，以及我这边后续无法退款，都是我这次实际使用中遇到的情况。</p>
         </article>
-    </main>
+  </main>
+  <footer class="foot">
+    <a href="../">← 所有文章</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
 </body>
 </html>

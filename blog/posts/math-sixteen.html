@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="末尾的 1 和 6 已经用掉了 7，前面只剩两个 1 可以摆。麻烦的是，事先选好多少个模数，都有人能混过去。">
+  <meta name="theme-color" content="#c4e0f7">
+  <title>数位和是 9 的平方数，能以 16 结尾吗？ · 默绘的博客</title>
+  <link rel="icon" href="../../profile/assets/boat.svg">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../js/site.js"></script>
+  <script src="../../profile/theme.js" defer></script>
+  <script src="../js/reader.js" defer></script>
+</head>
+<body class="reading">
+  <header class="bar">
+    <a class="back" href="../"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>博客</a>
+    <div class="actions"><a href="../../profile/">主页</a></div>
+  </header>
+  <main class="reader">
+    <article class="post-body">
+      <p class="kicker">数学 · 数论</p>
+      <h1>数位和是 9 的平方数，能以 16 结尾吗？</h1>
+      <p class="blog-meta"><time datetime="2026-12-13">2026-12-13</time><span>MathOverflow 461569</span></p>
+      <p>16 是平方数。144 也是平方数，数位和刚好等于 9。那能不能两样都要，找一个数位和等于 9、末尾又是 16 的平方数？</p>
+      <h2 id="digits">只剩两个 1</h2>
+      <p>末尾的 1 和 6 已经用掉了 7。剩余的 2 可以分开，比如 11016，也可以叠在同一位上，比如 20016。于是所有候选数都能写成</p>
+      <p class="equation">10<sup>A</sup> + 10<sup>B</sup> + 16，　A, B ≥ 2。</p>
+      <p>让 A 和 B 相等，就包括了高位只有一个 2 的情况。结论是，<strong>这些数没有一个是平方数</strong>。这里没有给平方根设大小限制。</p>
+      <h2 id="trap">为什么总能漏过去</h2>
+      <p>先试试模 7。10 的幂模 7 每 6 步循环一次。取 A = B = 7，两个十的幂模 7 都和 10 一样。原式就和 10 + 10 + 16 = 36 同余。36 是平方数，这一关就过了。</p>
+      <p>那多试几个模数呢？把预先选好的所有模数取最小公倍数，拆成两块。一块只有因子 2 和 5，另一块与 10 互素。</p>
+      <ul><li>对第一块，把指数取得足够大，两个十的幂就都余 0，剩下 16 = 4²。</li>
+      <li>对第二块，10 的幂有周期。让两个指数都比 1 多出周期的整数倍，就又得到了 36 = 6²。</li></ul>
+      <p>这两个要求可以同时满足。再用中国剩余定理把两个平方根拼起来，就得到一个能通过全部检查的余数。即使门槛加到一千道，只要事先选定了有限多个模数，还是会有这样的候选。</p>
+      <h2 id="move">先筛，再让模数跟着指数走</h2>
+      <p>固定筛仍然有用。证明把周期逐步扩大到 20160，最终只留下 9 对有序余数。交换 A 和 B 后，可以把剩下的情况归为两类。</p>
+      <ol><li>两个指数除以 5040 都余 1。</li><li>模 20160 时，一个余 1，另一个余 −2。</li></ol>
+      <p>接下来，把两个指数分别减去对应的中心值，再除以 5040，提取两者共有的最大 2 的幂。剩下两个整数里至少有一个是奇数。利用这点来选随指数变化的模数，分别算雅可比符号，就能排除两类剩余情形。具体的模数和符号计算写在<a href="https://github.com/mohui666/math/blob/main/preprints/zh/DecimalSixteen.pdf">证明第二步</a>。</p>
+      <p>回到 <a href="https://mathoverflow.net/questions/461569">MathOverflow 原题</a>，这里只排除了末两位为 16 的分支。<a href="https://github.com/mohui666/math/blob/main/lean/Proofs/DecimalSixteen.lean">Lean 文件</a>和<a href="math-index.html#catalogue">其他题目的进度</a>都可以接着看。</p>
+    </article>
+  </main>
+  <footer class="foot">
+    <a href="../">← 所有文章</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>
