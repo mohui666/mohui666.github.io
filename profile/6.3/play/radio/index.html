@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071531">
+  <meta name="description" content="夜航电台。四处夜景，十二首器乐曲。听一会儿铁轨声，或在雨里坐一坐。">
+  <title>夜航电台 · Nightwave FM</title>
+  <link rel="icon" type="image/svg+xml" href="assets/radio.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 13.55a9 9 0 1 1-10-10.3 7.25 7.25 0 0 0 10 10.3Z"/><path d="M17 2.5v5.8m-2.9-2.9h5.8M21.3 8.6v2.2m-1.1-1.1h2.2"/></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4.7A1.7 1.7 0 0 1 4.7 3H9m6 0h4.3A1.7 1.7 0 0 1 21 4.7V9m0 6v4.3a1.7 1.7 0 0 1-1.7 1.7H15m-6 0H4.7A1.7 1.7 0 0 1 3 19.3V15"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.65 4.88 14C-1.4 8.13 5.75-.65 12 5.98 18.25-.65 25.4 8.13 19.12 14Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path class="solid" d="M6 4.9c0-1.63 1.45-2.47 2.84-1.64l11.25 7.05a1.94 1.94 0 0 1 0 3.38L8.84 20.74C7.45 21.57 6 20.73 6 19.1Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><g class="solid"><rect x="5" y="4" width="5.1" height="16" rx="1.55"/><rect x="13.9" y="4" width="5.1" height="16" rx="1.55"/></g></symbol>
+      <symbol id="i-skip" viewBox="0 0 24 24"><g class="solid"><path d="M4 5.7c0-1.25 1.1-1.9 2.17-1.2l9.92 6.34a1.35 1.35 0 0 1 0 2.32L6.17 19.5C5.1 20.2 4 19.55 4 18.3Z"/><rect x="17.1" y="4.25" width="2.85" height="15.5" rx="1.16"/></g></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9h3.3l5-4.2q.9-.7.9.6v13.2q0 1.3-.9.6L6.3 15H3q-1 0-1-1v-4q0-1 1-1Z"/><path d="M16.15 8.75a5.1 5.1 0 0 1 0 6.5m3-9.6a9.16 9.16 0 0 1 0 12.7"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h3.3l5-4.2q.9-.7.9.6v13.2q0 1.3-.9.6L6.3 15H3q-1 0-1-1v-4q0-1 1-1Z" transform="translate(0 .1)"/><path d="m16.2 9.5 5 5m0-5-5 5"/></symbol>
+      <symbol id="i-mix" viewBox="0 0 24 24"><path d="M5 3v8m0 4v6m7-18v3m0 4v11m7-18v10m0 4v4"/><circle cx="5" cy="13" r="2.1"/><circle cx="12" cy="8" r="2.1"/><circle cx="19" cy="15" r="2.1"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M2 5.5h18M2 12h10.5M2 18.5h7M18.7 18V10l3 1.3"/><ellipse cx="16.1" cy="18.4" rx="2.6" ry="2.2"/></symbol>
+      <symbol id="i-all" viewBox="0 0 24 24"><path d="m15 2 3.5 3.5L15 9M18 5.5H7A4.5 4.5 0 0 0 2.5 10v2M9 22l-3.5-3.5L9 15m-3 3.5h11a4.5 4.5 0 0 0 4.5-4.5v-2"/></symbol>
+      <symbol id="i-one" viewBox="0 0 24 24"><path d="m15 2 3.5 3.5L15 9M18 5.5H7A4.5 4.5 0 0 0 2.5 10v2M9 22l-3.5-3.5L9 15m-3 3.5h11a4.5 4.5 0 0 0 4.5-4.5v-2m-11-1 1.9-1.35v4.9"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 5.5h2.4c5.3 0 7.1 13 12 13H21M3 18.5h2.4c1.9 0 3.6-2 4.6-3.8m4-6.2c1-1.6 1.8-3 4-3h3m-3.5-3.3L21 5.5 17.5 9m0 6 3.5 3.5-3.5 3.3"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5.2 5L20 6.5"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17V5.6L20 3v12M9 9l11-2.6"/><ellipse cx="6" cy="17.9" rx="3" ry="2.55"/><ellipse cx="17" cy="15.6" rx="3" ry="2.55"/></symbol>
+      <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="2.7" width="14" height="15.2" rx="3.3"/><path d="M5 11h14m-7-8v8m-4 7-3 3m11-3 3 3M8.5 14.3h.3m6.4 0h.3"/></symbol>
+      <symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 13a4.1 4.1 0 0 1-.3-8.1 6.1 6.1 0 0 1 11.45 1.55A3.4 3.4 0 1 1 18 13ZM8 16l-1.5 3M13 16l-2.5 5M18 16l-1.5 3"/></symbol>
+      <symbol id="i-sea" viewBox="0 0 24 24"><path d="M2 6q2.5-2 5 0t5 0 5 0 5 0M2 12q2.5-2 5 0t5 0 5 0 5 0M2 18q2.5-2 5 0t5 0 5 0 5 0"/></symbol>
+      <symbol id="i-fire" viewBox="0 0 24 24"><path d="M11 2c7 3 4 7 6 9q1.4-.9 2-3c3.6 6 1.2 13.5-7 13.5S2.3 14.7 5.6 9q.3 2 2 3c-.5-4.5 5.4-5.3 3.4-10Zm-1 18.5q-1.5-3 2.7-6 .6 1.9 2.1 3.2.8 1.7-.5 3.2"/></symbol>
+    </defs>
+  </svg>
+  <div id="stage">
+    <div class="art" aria-hidden="true">
+      <div class="scene show" data-id="train"></div>
+      <div class="scene" data-id="cafe"></div>
+      <div class="scene" data-id="lighthouse"></div>
+      <div class="scene" data-id="cabin"></div>
+      <canvas id="sky"></canvas>
+      <div class="scrim"></div>
+    </div>
+    <header>
+      <div class="brand"><img src="assets/radio.svg" alt="" width="45" height="45"><span>夜航电台</span></div>
+      <nav aria-label="电台工具">
+        <button id="stations" aria-haspopup="dialog" aria-label="频道列表"><svg class="icon"><use href="#i-grid"/></svg><span>频道列表</span></button>
+        <button id="sleep" aria-haspopup="dialog" aria-label="睡眠定时"><svg class="icon"><use href="#i-moon"/></svg><span>睡眠定时</span></button>
+        <div class="rule"></div>
+        <button id="focus" aria-label="全屏赏景" title="全屏赏景 (F)"><svg class="icon"><use href="#i-full"/></svg></button>
+      </nav>
+    </header>
+    <main>
+      <section class="broadcast" aria-label="当前频道">
+        <div class="station-info" aria-live="polite" aria-atomic="true">
+          <div class="frequency"><div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="frequency">FM 88.6</span></div>
+          <div class="lettering">
+            <h1>星夜列车</h1>
+            <svg class="constellation" viewBox="0 0 148 82" fill="none" aria-hidden="true">
+              <path d="M3 76Q67 36 109 25Q77 36 3 76Z" fill="currentColor"/>
+              <path d="M112 7Q110 23 126 23Q110 25 112 42Q110 26 95 25Q110 22 112 7Z" fill="currentColor"/>
+              <path d="M134 32Q134 40 142 40Q134 41 134 50Q133 41 125 41Q133 40 134 32Z" fill="currentColor"/>
+              <path d="M86 7Q86 13 92 13Q86 13 86 20Q85 13 79 13Q85 13 86 7Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <p lang="en" id="stationEn">Midnight Train</p>
+        </div>
+        <div class="tuner" aria-label="切换频道">
+          <button id="stationBack" aria-label="上一个频道" title="上一个频道"><svg class="icon reverse"><use href="#i-arrow"/></svg></button>
+          <div id="dial" role="group" aria-label="调频"></div>
+          <button id="stationNext" aria-label="下一个频道" title="下一个频道"><svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </section>
+      <section class="player" aria-label="音乐播放器">
+        <div class="track">
+          <button id="sleeve" class="cover a0" aria-label="查看唱片内页" title="唱片内页" aria-haspopup="dialog"></button>
+          <div class="song-text" aria-live="polite"><h2 id="trackName">靠窗的座位</h2><p lang="en" id="englishName">Window Seat</p></div>
+          <button id="like" aria-label="收藏当前曲目" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
+        </div>
+        <div class="transport">
+          <button id="mode" aria-label="播放模式，列表循环"><svg class="icon"><use href="#i-all"/></svg></button>
+          <button id="prev" aria-label="上一首" title="上一首 (←)"><svg class="icon reverse"><use href="#i-skip"/></svg></button>
+          <button id="play" aria-label="播放" title="播放 (空格)"><svg class="icon"><use href="#i-play"/></svg></button>
+          <button id="next" aria-label="下一首" title="下一首 (→)"><svg class="icon"><use href="#i-skip"/></svg></button>
+          <button id="queue" aria-haspopup="dialog" aria-label="播放列表" title="播放列表"><svg class="icon"><use href="#i-list"/></svg></button>
+        </div>
+        <div class="timeline">
+          <time id="elapsed">0:00</time>
+          <input type="range" id="seek" min="0" max="159" step="0.05" value="0" aria-label="播放进度">
+          <time id="length">2:39</time>
+        </div>
+        <div class="sound">
+          <div class="volume">
+            <button id="mute" aria-label="静音" title="静音 (M)"><svg class="icon"><use href="#i-speaker"/></svg></button>
+            <input type="range" id="volume" aria-label="主音量" min="0" max="100" value="68">
+          </div>
+          <div class="rule"></div>
+          <button id="mixer" aria-haspopup="dialog" title="调整音乐与环境音" aria-label="环境音设置"><svg class="icon"><use href="#i-mix"/></svg><span>环境音</span></button>
+        </div>
+      </section>
+    </main>
+    <button id="leave" aria-label="退出赏景"></button>
+  </div>
+  <div id="status" role="status"></div>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="panel-top"><h2 id="panelTitle"></h2><button id="close" aria-label="关闭"><svg class="icon"><use href="#i-cross"/></svg></button></div>
+    <div id="inside"></div>
+  </dialog>
+  <script src="atmosphere.js"></script>
+  <script src="radio.js"></script>
+</body>
+</html>

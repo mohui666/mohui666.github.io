@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#b2d4f1">
+  <meta name="description" content="2026 年 12 月 12 日，默绘和 GPT-6.3 一天里做的游戏、画、短片和小工具。">
+  <title>6.3 眩晕瘫坐 · 默绘</title>
+  <link rel="icon" href="../assets/boat.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="album.css">
+  <script>try {if(localStorage.getItem('mohui.theme')==='dark') document.documentElement.dataset.theme='dark'}catch{}</script>
+</head>
+<body class="album">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.2A9.2 9.2 0 0 1 10.8 3.1a9.15 9.15 0 1 0 10.1 10.1Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v2.1m0 16.8v2.1M1.5 12h2.1m16.8 0h2.1M4.5 4.5 6 6m12 12 1.5 1.5m0-15L18 6M6 18l-1.5 1.5"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H3.5m7-7-7 7 7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l11-7Z" fill="currentColor"/></symbol>
+  </svg>
+  <div class="sky" aria-hidden="true"></div>
+  <main class="collection">
+    <div class="bar">
+      <a href="../"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>默绘的主页</a>
+      <div class="controls">
+        <button id="theme" class="glass circle" aria-label="切换到夜晚"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
+      </div>
+    </div>
+    <div class="letter">
+      <div>
+        <h1><i>6.3</i> 眩晕瘫坐</h1>
+        <p>和 GPT-6.3 折腾了一个周六。<br class="phone">中午做了只送信的橘猫，下午又画了间邮局。</p>
+      </div>
+      <svg class="stamp" viewBox="0 0 210 144" role="img" aria-label="2026 年 12 月 12 日，星期六">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
+          <circle cx="141" cy="71" r="62" stroke-width="2.4"/>
+          <circle cx="141" cy="71" r="56"/>
+          <path d="M91 81h100M98 103h86M7 56c40-18 53 20 88 0M7 65c40-18 53 20 88 0M7 74c40-18 53 20 88 0M7 83c40-18 53 20 88 0"/>
+          <path d="m119 60 45-18-12 27-12-5-9 7v-7Zm12 4 31-21-26 23-5 5m-14 5q9-5 18-1t17-1q6-4 13-1" stroke-width="2.1" stroke-linejoin="round"/>
+          <path id="curve" d="M100 65a41 39 0 0 1 82 0" stroke="none"/>
+        </g>
+        <g fill="currentColor" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">
+          <text font-size="13" letter-spacing="3"><textPath href="#curve" startOffset="50%">MOHUI</textPath></text>
+          <text x="141" y="97" font-size="15" letter-spacing="1">2026.12.12</text>
+          <text x="142" y="118" font-size="11" letter-spacing="2">SAT</text>
+        </g>
+      </svg>
+    </div>
+    <div class="filters" role="group" aria-label="筛选作品">
+      <button type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-filter="web" aria-pressed="false">交互</button>
+      <button type="button" data-filter="art" aria-pressed="false">画作</button>
+      <button type="button" data-filter="film" aria-pressed="false">短片</button>
+      <button type="button" data-filter="app" aria-pressed="false">工具</button>
+      <span id="count" role="status"></span>
+    </div>
+    <ul id="prints" aria-label="周六的作品"></ul>
+    <noscript><p>打开 JavaScript 可以翻阅整本作品集，也可以直接玩<a href="play/sunset.html">《落日速递》</a>或听<a href="play/radio/">夜航电台</a>。</p></noscript>
+    <footer>
+      <a href="../"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>返回主页</a>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </main>
+  <dialog aria-labelledby="work-title" aria-describedby="caption">
+    <div class="viewer">
+      <div class="framebar">
+        <button id="previous" title="上一件" aria-label="上一件"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+        <button id="following" title="下一件" aria-label="下一件"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+        <h2 id="work-title"></h2>
+        <a id="open" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开作品" title="在新标签页打开作品"><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <button id="dismiss" autofocus title="关闭" aria-label="关闭作品"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+      </div>
+      <div id="stage"></div>
+      <div class="legend">
+        <p id="caption"></p>
+        <button id="flip" hidden></button>
+      </div>
+    </div>
+  </dialog>
+  <script src="../theme.js"></script>
+  <script src="album.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b3d4f1">
+  <meta name="description" content="默绘的个人主页。《活侠传》工具、个人项目、深度学习笔记和 6.3 眩晕瘫坐作品集。">
+  <title>默绘 · Mohui</title>
+  <link rel="icon" href="assets/boat.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>try {if(localStorage.getItem('mohui.theme')==='dark') document.documentElement.dataset.theme='dark'}catch{}</script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs id="optics"></defs>
+    <symbol id="home" viewBox="0 0 24 24"><path d="m2.7 10.1 8-7a2 2 0 0 1 2.6 0l8 7M5 8.5v10a2 2 0 0 0 2 2h3v-6h4v6h3a2 2 0 0 0 2-2v-10"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2.3 8.6h19.4v9.2a2.4 2.4 0 0 1-2.4 2.4H4.7a2.4 2.4 0 0 1-2.4-2.4V6.2a2.4 2.4 0 0 1 2.4-2.4h4.5L12 6.6h7.3a2.4 2.4 0 0 1 2.4 2.4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><rect x="4" y="2.7" width="16" height="18.6" rx="2.6"/><path d="M8.4 3v18m3.4-13.3h4.8m-4.8 3.7h3.1"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.7" r="4.3"/><path d="M3.8 20.4a8.4 8.4 0 0 1 16.4 0"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.2A9.2 9.2 0 0 1 10.8 3.1a9.15 9.15 0 1 0 10.1 10.1Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v2.1m0 16.8v2.1M1.5 12h2.1m16.8 0h2.1M4.5 4.5 6 6m12 12 1.5 1.5m0-15L18 6M6 18l-1.5 1.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.5q0-2 1.7-.9l12 7.5q1.4.9 0 1.8l-12 7.5q-1.7 1.1-1.7-.9z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  </svg>
+  <div class="landscape" aria-hidden="true">
+    <div class="sky"></div><div id="stars"></div><div id="glitter"></div>
+    <svg class="gulls" viewBox="0 0 420 175" fill="currentColor">
+      <path d="M161 58q12-2 21 8c4-5 17-9 26-8q-18 2-25 12l-3-1q-6-8-19-11Z" transform="rotate(-14 181 65)"/>
+      <path d="M244 92q7-2 16 4 7-7 16-9-9 4-14 12l-2 1q-9-7-16-8Z" transform="rotate(25 260 95)"/>
+      <path d="M320 31q8-2 14 3 6-5 17-4-11 2-16 7-7-5-15-6Z" transform="rotate(9 334 34)"/>
+      <path d="M102 119q8-1 12 3 5-5 13-5-7 1-12 7-5-3-13-5Z"/>
+      <path d="M31 108q6-1 10 2 6-5 10-4l-10 6Z"/>
+    </svg>
+    <div class="yacht far"><img src="assets/sail.svg" alt=""></div>
+    <div class="yacht main-boat">
+      <canvas id="reflection" width="560" height="440"></canvas>
+      <img id="sail" src="assets/sail.svg" alt="">
+    </div>
+  </div>
+  <header>
+    <a class="emblem" href="#start" aria-label="Mohui 首页"><img src="assets/boat.svg" alt=""></a>
+    <div class="controls">
+      <button id="music" class="glass player" aria-label="播放《潮汐来信》" aria-pressed="false"><span class="disc"></span><span>潮汐来信</span><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+      <button class="glass circle" id="theme" aria-label="切换到夜晚"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="start" class="intro" aria-labelledby="name">
+      <h1 id="name" aria-label="默绘 Mohui">
+        <svg viewBox="0 0 378 145" fill="currentColor" role="img" aria-label="Mohui" class="signature">
+          <g transform="translate(2 17) rotate(-5 180 60)">
+            <path d="M5 96C15 75 29 47 49 20 60 5 69-2 76 1 84 5 79 19 77 25 70 43 60 63 54 78 72 57 109 10 131 3 144-1 149 6 144 18 137 36 114 66 102 93 97 104 98 112 103 113 108 115 114 112 132 97 117 116 108 122 100 121 88 120 86 109 91 94 99 70 126 31 134 12 116 19 81 58 57 89 51 98 43 100 41 95 38 90 43 77 48 66 55 49 68 25 71 11 60 19 33 59 16 97 14 103 12 107 8 106 4 105 2 102 5 96Z"/>
+            <path fill-rule="evenodd" d="M165 50C173 44 184 48 181 63 179 76 160 99 145 97 129 95 137 73 147 62 152 56 159 52 165 50ZM164 60C154 69 145 81 147 87 150 94 171 72 173 62 174 55 171 54 164 60Z"/>
+            <path d="M173 57Q167 59 172 64C182 74 211 47 225 26 234 13 239 1 234 1 225 0 208 22 198 39S174 84 175 91C176 96 181 97 184 94 200 78 210 65 221 62 217 71 207 87 216 94 225 100 248 79 254 67L250 64C240 77 228 88 223 87 219 85 233 68 233 59 233 44 215 51 191 78 195 68 203 49 211 36 219 23 226 13 230 10 226 26 197 54 181 61 177 63 175 61 176 57Z"/>
+            <path d="M253 52C247 60 233 86 243 93 254 100 272 82 282 72 272 91 279 98 290 93 303 87 314 72 318 65L314 63Q294 87 288 86C287 80 299 62 302 55 304 50 297 47 293 51 284 60 263 84 252 85 249 83 256 71 262 59 266 51 257 47 253 52Z"/>
+            <path d="M321 51C308 70 297 97 317 94 335 92 363 63 372 46 356 64 329 85 318 85 315 85 320 73 329 58 333 51 325 46 321 51ZM335 27C339 18 353 18 347 28 340 39 330 36 335 27Z"/>
+          </g>
+        </svg>
+      </h1>
+      <p>在矿大读书，给《活侠传》写工具。<br>周六的存档　<a href="6.3/" class="inline-link">6.3 眩晕瘫坐<svg class="icon" aria-hidden="true"><use href="#out"/></svg><svg class="underline" aria-hidden="true" viewBox="0 0 132 8" preserveAspectRatio="none"><path d="M2 5.2Q44 1 72 2.5Q118 2.4 130 4.1Q116 3.9 106 4.5Q46 4.2 5 7Z"/></svg></a></p>
+      <a class="profile" href="https://github.com/mohui666" target="_blank" rel="noopener noreferrer">
+        <svg class="github" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .75a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.15c-3.21.69-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.06 0 0 .97-.31 3.17 1.18a11.13 11.13 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.6.24 2.77.12 3.06a4.47 4.47 0 0 1 1.18 3.1c0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .75Z"/></svg>
+        @mohui666
+      </a>
+    </section>
+    <section id="pages" class="pages glass" hidden>
+      <div class="paper" tabindex="-1"></div>
+    </section>
+  </main>
+  <nav class="dock glass" aria-label="主导航">
+    <span class="lens" aria-hidden="true"></span>
+    <a href="#start" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#home"/></svg>首页</a>
+    <a href="#works"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>作品</a>
+    <a href="#notes"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>笔记</a>
+    <a href="#about"><svg class="icon" aria-hidden="true"><use href="#person"/></svg>关于</a>
+  </nav>
+  <audio id="player" src="assets/tide.mp3" preload="none" loop></audio>
+  <div role="status" id="status"></div>
+  <script src="theme.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
